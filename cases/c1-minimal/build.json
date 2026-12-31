@@ -1,5 +1,5 @@
 {
-  "dir": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\out\\project-20261231-151328",
+  "dir": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\out\\project-20261231-231531",
   "design": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\design.json",
   "name": "c1-minimal",
   "schematic": {
@@ -35,8 +35,8 @@
       "lcsc": null
     }
   ],
-  "elapsed_ms": 53,
-  "generatedAt": "2026-12-31T07:13:28.965Z",
+  "elapsed_ms": 193,
+  "generatedAt": "2026-12-31T15:15:32.194Z",
   "issues": [],
   "validate": {
     "errors": [],
@@ -119,7 +119,7 @@
     "sheets": [
       {
         "sheet": "Schematic1/P1",
-        "file": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\out\\project-20261231-151328\\sch\\Schematic1\\P1.esch2",
+        "file": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\out\\project-20261231-231531\\sch\\Schematic1\\P1.esch2",
         "findings": [],
         "score": 100,
         "counts": {

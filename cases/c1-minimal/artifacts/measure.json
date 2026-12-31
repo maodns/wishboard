@@ -12,7 +12,7 @@
   "warnings": [],
   "readyState": "ready",
   "pcb": {
-    "uuid": "4ce0ba3da505bc0c",
+    "uuid": "b920f1516e70145d",
     "name": "PCB1"
   },
   "board": {
@@ -24,7 +24,7 @@
   "art": [
     {
       "id": "badge",
-      "primitiveId": "d8be11e035611d95",
+      "primitiveId": "0627c5dcc3eecefd",
       "primitiveType": "Object",
       "layerId": 3,
       "fileName": "badge.png",
@@ -47,7 +47,7 @@
   "texts": [],
   "pads": [
     {
-      "primitiveId": "2a7781af7d875aeee7",
+      "primitiveId": "c8cdd2a9c63be6b7e7",
       "type": "ComponentPad",
       "layerId": 1,
       "bbox": {
@@ -58,7 +58,7 @@
       }
     },
     {
-      "primitiveId": "2a7781af7d875aeee8",
+      "primitiveId": "c8cdd2a9c63be6b7e8",
       "type": "ComponentPad",
       "layerId": 1,
       "bbox": {
@@ -78,12 +78,12 @@
   },
   "gerber": {
     "name": "c1-minimal_Gerber",
-    "size": 1619896
+    "size": 1619894
   },
   "saved": {
     "returned": true,
     "exists": true,
-    "outDir": "C:/Users/fatcat/AppData/Local/Temp/wishboard/artifacts-13716/out/",
+    "outDir": "C:/Users/fatcat/AppData/Local/Temp/wishboard/artifacts-52796/out/",
     "outName": "c1-minimal_Gerber.zip"
   },
   "documentSaved": true

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-31T15:01:37.734Z",
+  "generatedAt": "2026-12-31T15:16:22.832Z",
   "case": "c1-minimal",
   "docs": {
     "page": {
-      "uuid": "abdcea407d537fc8",
+      "uuid": "ca57ce7fc4229cc0",
       "name": "P1"
     },
-    "schematicUuid": "90a4c781949f1244",
+    "schematicUuid": "1d83404864904cdd",
     "pcb": {
-      "uuid": "4ce0ba3da505bc0c",
+      "uuid": "b920f1516e70145d",
       "name": "PCB1"
     }
   },

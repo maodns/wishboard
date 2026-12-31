@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T14:52:01.701Z",
+  "generatedAt": "2026-12-31T15:15:31.746Z",
   "origin": "engineering",
   "originNote": "官方规则表未规定彩色丝印图案的颜色数上限与最小线宽；本报告所有阈值均为工程经验默认值，minLineMm 参考 SILK-01 字符粗细口径（0.15mm），不能当作官方图案要求。",
   "applied": false,

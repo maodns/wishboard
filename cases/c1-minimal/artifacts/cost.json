@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T07:15:25.004Z",
+  "generatedAt": "2026-12-31T15:16:22.852Z",
   "currency": "CNY（PCB / SMT） + USD（器件）",
   "boards": 5,
   "pcb": {
@@ -66,8 +66,8 @@
         "source": {
           "title": "立创商城商品页",
           "url": "https://www.lcsc.com/product-detail/C25804.html",
-          "fetchedAt": "2026-12-31T07:15:25.000Z",
-          "fromCache": false
+          "fetchedAt": "2026-12-31T07:19:20.061Z",
+          "fromCache": true
         },
         "needQty": 100,
         "unitUsd": 0.0014,

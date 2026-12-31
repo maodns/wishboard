@@ -3,19 +3,33 @@
   "log": {
     "cli": "lceda-pro",
     "mode": "offline",
-    "projectPath": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\out\\project-20261231-151328\\c1-minimal.eprj3",
-    "stageRoot": "C:\\Users\\fatcat\\WorkBuddy\\WorkBuddyMulti\\home-2\\AppData\\Local\\Temp\\wishboard\\artifacts-56700",
-    "staged": [],
+    "projectPath": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\out\\project-20261231-231531\\c1-minimal.eprj3",
     "outName": "c1-minimal_manufacture.zip",
-    "sessionId": "cc0d019b-e016-4cef-8d0a-dc332eb06c7a",
+    "stageAttempts": [
+      {
+        "root": "C:\\Users\\fatcat\\WorkBuddy\\WorkBuddyMulti\\home-2\\AppData\\Local\\Temp\\wishboard\\artifacts-52796",
+        "probeOk": true,
+        "probe": {
+          "ok": true,
+          "reads": [],
+          "write": {
+            "savedReturn": true,
+            "exists": true
+          }
+        }
+      }
+    ],
+    "sessionId": "a95385d3-ddf8-41f2-ba24-a5b9af747bbe",
     "modeSwitch": {
-      "sessionId": "cc0d019b-e016-4cef-8d0a-dc332eb06c7a",
+      "sessionId": "a95385d3-ddf8-41f2-ba24-a5b9af747bbe",
       "requested": "OFFLINE",
       "previous": "ONLINE",
       "mode": "OFFLINE",
       "changed": true,
       "reloaded": true
     },
+    "stageRoot": "C:\\Users\\fatcat\\WorkBuddy\\WorkBuddyMulti\\home-2\\AppData\\Local\\Temp\\wishboard\\artifacts-52796",
+    "staged": [],
     "copied": [
       "c1-minimal_BOM_pcb.csv",
       "c1-minimal_BOM_sch.csv",

@@ -45,6 +45,10 @@ node bin/wish.js cost --case cases/c2-birthday-card
 node bin/wish.js all --case cases/c1-minimal --reuse-spec
 ```
 
+全流程实测（2026-12-31，C1）：`dfm → art → build → fabricate → verify → manufacture → cost` 七个阶段全部通过，耗时 55.6s。
+
+> 关于临时目录：`lib/client.js` 会把输入图片暂存到临时目录再交给客户端读（原因见 P-03 / P-16）。它会**自动探测**候选目录（`os.tmpdir()` → Windows 真实用户临时目录），用客户端探针确认「能读图 + 能写文件」后才使用；都被重定向到读不到的沙箱目录时，可显式指定 `WISHBOARD_STAGE_DIR`（纯 ASCII 且客户端可读）。
+
 多模型横评：`node bench/run-bench.js`（详见 [bench/README.md](bench/README.md)）。
 
 ## 现在能跑到什么程度（2026-12-31 实测）
@@ -76,9 +80,9 @@ client/           fabricate.js（放置/实测/导出 Gerber）、manufacture.js
 rules/            工艺规则常量表（39 条，规则编号 + 官方出处）
 cases/            测试案例 C1–C5（含故意违规的埋雷样例）
 bench/            多模型横向评测（samples / runs / results）
-tools/            客户端实测探针（probe-manufacture3.js 等，用于复现踩坑结论）
+tools/            客户端实测探针（probe-manufacture3.js / probe-stage-read.js 等，用于复现踩坑结论）
 vendor/           官方工程构建器 easyeda-eprj3-skill（git submodule，固定 commit 594be6e）
-docs/             立项书、目标验收表、踩坑记录（P-01~P-15）
+docs/             立项书、目标验收表、踩坑记录（P-01~P-16）
 out/              运行产物（不入库）
 ```
 
@@ -97,6 +101,7 @@ out/              运行产物（不入库）
 - PCB 报价缺官方数据源（缺 `data/jlc-pcb-quote.json` 与 `JLC_OPEN_API_TOKEN`），人民币合计一律留空。
 - 立创商城数据来自公开商品页只读解析，字段缺失时留 null，不估算。
 - 图案规整只支持 PNG；JPG / 其他格式一律报「需人工处理」并要求先转 PNG，不做假成功。
+- 客户端文件接口**读写不对称**：`saveFileToFileSystem` 能写进被重定向的沙箱 TEMP，但 `readFileFromFileSystem` 在同一目录静默返回 `undefined`（`exists` 仍是 `true`，所以存在性检查证明不了可读）。已用候选根 + 客户端探针自动规避，详见 P-16。
 - 图案规整的阈值（颜色数上限、最小线宽）是**工程经验默认值**——官方规则表没有这两条规则，报告里显式标注，不能当作官方要求。
 - 加粗只涂「透明 / 本就是细线」的像素，被实心区域夹住的细线无法加宽；残留比例如实报告，超过不透明像素 1% 时提示人工确认。
 - 真实打样闭环（免费券下单 + 实拍）尚未完成，需本人账号在 EDA 客户端内操作。

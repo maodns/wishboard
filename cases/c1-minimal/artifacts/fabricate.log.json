@@ -3,21 +3,59 @@
   "log": {
     "cli": "lceda-pro",
     "mode": "offline",
-    "projectPath": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\out\\project-20261231-151328\\c1-minimal.eprj3",
-    "stageRoot": "C:\\Users\\fatcat\\AppData\\Local\\Temp\\wishboard\\artifacts-13716",
-    "staged": [
-      "C:/Users/fatcat/AppData/Local/Temp/wishboard/artifacts-13716/art/badge.png"
-    ],
+    "projectPath": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\out\\project-20261231-231531\\c1-minimal.eprj3",
     "outName": "c1-minimal_Gerber.zip",
-    "sessionId": "cd4e9c22-cc38-482c-8da9-997794de4f22",
+    "stageAttempts": [
+      {
+        "root": "C:\\Users\\fatcat\\WorkBuddy\\WorkBuddyMulti\\home-2\\AppData\\Local\\Temp\\wishboard\\artifacts-52796",
+        "probeOk": false,
+        "probe": {
+          "ok": false,
+          "reads": [
+            {
+              "path": "C:/Users/fatcat/WorkBuddy/WorkBuddyMulti/home-2/AppData/Local/Temp/wishboard/artifacts-52796/art/badge.png",
+              "ok": false,
+              "size": null
+            }
+          ],
+          "write": {
+            "savedReturn": true,
+            "exists": true
+          }
+        }
+      },
+      {
+        "root": "C:\\Users\\fatcat\\AppData\\Local\\Temp\\wishboard\\artifacts-52796",
+        "probeOk": true,
+        "probe": {
+          "ok": true,
+          "reads": [
+            {
+              "path": "C:/Users/fatcat/AppData/Local/Temp/wishboard/artifacts-52796/art/badge.png",
+              "ok": true,
+              "size": 1199317
+            }
+          ],
+          "write": {
+            "savedReturn": true,
+            "exists": true
+          }
+        }
+      }
+    ],
+    "sessionId": "ab8b36a4-115a-440a-9aef-1d9df1647ecf",
     "modeSwitch": {
-      "sessionId": "cd4e9c22-cc38-482c-8da9-997794de4f22",
+      "sessionId": "ab8b36a4-115a-440a-9aef-1d9df1647ecf",
       "requested": "OFFLINE",
       "previous": "ONLINE",
       "mode": "OFFLINE",
       "changed": true,
       "reloaded": true
     },
+    "stageRoot": "C:\\Users\\fatcat\\AppData\\Local\\Temp\\wishboard\\artifacts-52796",
+    "staged": [
+      "C:/Users/fatcat/AppData/Local/Temp/wishboard/artifacts-52796/art/badge.png"
+    ],
     "copied": [
       "c1-minimal_Gerber.zip"
     ]

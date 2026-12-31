@@ -76,29 +76,19 @@
 ## 通过
 
 - **CS-02** blocker / pass：已核对 1 张图片：均为 PNG/JPG 且 ≤2MB
-  - 修改建议：换一张 ≤2MB 的 PNG/JPG，或先用图像工具压缩
   - 出处：绘制彩色丝印 | 嘉立创EDA专业版用户指南 https://prodocs.lceda.cn/cn/pcb/other-draw-colorful-silkscreen/index.html
 - **CS-13** blocker / pass：板材 FR-4 / 层数合规 / 白色阻焊 / 沉金 / 彩色丝印字符工艺，全部匹配
-  - 修改建议：把 board 的五个下单参数改成官方要求的取值
   - 出处：绘制彩色丝印 | 嘉立创EDA专业版用户指南 https://prodocs.lceda.cn/cn/pcb/other-draw-colorful-silkscreen/index.html
 - **PCB-01** blocker / pass：板框 80×80mm，最小边 80mm（要求 ≥3mm）
-  - 修改建议：把板框放大到最小边 ≥3mm
   - 出处：嘉立创PCB工艺加工能力范围说明 https://member.jlc.com/portal/vtechnology.html
 - **PCB-02** blocker / pass：板厚 1.6mm（要求 0.4–4.8mm）
-  - 修改建议：把板厚改到 0.4–4.8mm 之间
   - 出处：嘉立创PCB工艺加工能力范围说明 https://member.jlc.com/portal/vtechnology.html
 - **CS-11** blocker / pass：本板为 2 层板，不存在单层板底层线路镜像问题
-  - 修改建议：改成双层板（没有线路的层铺一层铜）
   - 出处：绘制彩色丝印 | 嘉立创EDA专业版用户指南 https://prodocs.lceda.cn/cn/pcb/other-draw-colorful-silkscreen/index.html
 - **SILK-01** blocker / pass：已核对 0 条文字：字符高与线宽均达标
-  - 修改建议：把字符高度调到 ≥1mm（含中文 ≥1.5mm）、线宽 ≥0.15mm
   - 出处：嘉立创PCB工艺加工能力范围说明 https://member.jlc.com/portal/vtechnology.html
 - **SILK-03** blocker / pass：底层文字均保持镜像（无底层文字则视为通过）
-  - 修改建议：底层文字的 mirror 必须是 true
   - 出处：PCB下单前技术员必看 https://www.jlc.com/portal/server_guide_112.html
 - **工程经验** blocker / pass（规则未覆盖）：已核对 1 张图案：均完全落在板框内且距板边 ≥1mm
-  - 修改建议：缩小图案或把图案往板内平移，四周留 ≥1mm
 - **工程经验** blocker / pass（规则未覆盖）：已核对 0 条文字：起点均在板框内（文字外接矩形以放置后实测为准）
-  - 修改建议：把文字起点移回板框内
 - **工程经验** blocker / pass（规则未覆盖）：已核对 1 个器件：中心均在板框内且互不贴近（焊盘外扩以放置后实测为准）
-  - 修改建议：把器件移回板框内，或拉开器件间距

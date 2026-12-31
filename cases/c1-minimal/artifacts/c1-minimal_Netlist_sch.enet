@@ -1,13 +1,13 @@
 {
     "version": "2.0.0",
-    "projectId": "af779ca753ba52d603e33c8b0eeaeb0eaf6b2ab8f566cc5e160f8fc7f37dd044",
+    "projectId": "387ac9ed15819720caccd23f2f2629a1a7d712397e5e07ce66699e802d284014",
     "components": {
         "gge1": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
                 "Designator": "R1",
-                "Device": "179f04cebd9848b6",
+                "Device": "25c29702ec5401af",
                 "Footprint": "6fc3a9e2015d7e9d",
                 "PCB Layer": "Default",
                 "Symbol": "dd106a1f05582744",
