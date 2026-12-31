@@ -1,0 +1,14 @@
+{
+  "vendor": "recursive",
+  "vendorName": "Recursive",
+  "model": "recursive/flint-v1.1:free",
+  "sample": "c2-birthday-card",
+  "ok": false,
+  "ms": 600016,
+  "attempts": null,
+  "schemaErrors": null,
+  "blockers": null,
+  "manual": null,
+  "error": "",
+  "at": "2026-12-31T15:03:46.050Z"
+}

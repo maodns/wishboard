@@ -17,22 +17,28 @@
 需要：Node 18+、嘉立创 EDA 专业版（`lceda-pro` 在 PATH）、Python（构建器用）。
 
 ```powershell
-# 1) 许愿 → 规格（调模型；--model 可选 deepseek / qwen / glm / minimax，见 agent/models.json）
+# 1) 许愿 → 规格（调模型；--model 见 agent/models.json，已实测可用：glm / nvidia / particle / prime）
 node bin/wish.js spec --case cases/c2-birthday-card --model glm
 
-# 2) 规格级工艺自检（违规会列出规则编号 + 官方出处 + 修改建议）
+# 2) 图案规整（限色 / 去细碎纹理 / 限最小线宽，产出规整图 + 前后对比图）
+node bin/wish.js art --case cases/c2-birthday-card
+
+# 3) 规格级工艺自检（违规会列出规则编号 + 官方出处 + 修改建议）
 node bin/wish.js dfm --case cases/c2-birthday-card
 
-# 3) 规格 → 嘉立创 EDA 工程（调用 vendor/easyeda-eprj3-skill，固定版本 v2.2.13）
+# 4) 规格 → 嘉立创 EDA 工程（调用 vendor/easyeda-eprj3-skill，固定 commit 594be6e）
 node bin/wish.js build --case cases/c2-birthday-card
 
-# 4) 在嘉立创 EDA 客户端里放置图案/文字、实测几何、导出带彩色丝印制造文件的 Gerber
+# 5) 在嘉立创 EDA 客户端里放置图案/文字、实测几何、导出带彩色丝印制造文件的 Gerber
 node bin/wish.js fabricate --case cases/c2-birthday-card
 
-# 5) 产物级校验（压缩包内容 + Gerber 格式 + 实测几何规则）
+# 6) 产物级校验（压缩包内容 + Gerber 格式 + 实测几何规则）
 node bin/wish.js verify --case cases/c2-birthday-card
 
-# 6) 成本与可采购性报告
+# 7) 制造资料：BOM + 网表导出，并比对原理图 ↔ PCB 网表一致性
+node bin/wish.js manufacture --case cases/c2-birthday-card
+
+# 8) 成本与可采购性报告
 node bin/wish.js cost --case cases/c2-birthday-card
 
 # 或者一条龙（C1 为人工规格，可 --reuse-spec 跳过模型）
@@ -46,13 +52,15 @@ node bin/wish.js all --case cases/c1-minimal --reuse-spec
 | 能力 | 状态 | 证据 |
 | --- | --- | --- |
 | 一句话 → 结构化规格（含「信息不足就追问」） | ✅ | C5 模糊许愿 → 5 条 openQuestions + 默认假设；C2 → 2 条 |
+| 图案规整（限色 / 去细碎纹理 / 限最小线宽） | ✅ | C1：30399 色 → 8 色；细线 43954 → 2392 像素（-94.6%）；删 19400 个细碎连通域；1,199,317 → 134,095 字节 |
 | 规格 → 真实工程（原理图 + PCB + 板框） | ✅ | C1、C2：lint 100 / drc 100 / netcheck OK |
 | 客户端内放置彩色丝印图案 + 文字（字高自动校准） | ✅ | C2：1 图 + 1 文字「生日快乐」+ 2 焊盘 |
 | 导出含彩色丝印制造文件的 Gerber | ✅ | C1 1,619,896 B、C2 1,646,672 B，均含 FCTS/FCBS/FCBM/FCBO |
+| BOM + 网表导出 + 原理图↔PCB 一致性比对 | ✅ | C1：4 个文件全部落盘并二次确认；`netlistComparison` 差异 **0 条** |
 | 工艺规则自检（39 条，30 blocker / 9 warning，每条带官方出处） | ✅ | C3 埋雷被拦下 2 条 blocker；C1/C2 verify 各 10 条通过 |
 | 可采购性（立创商城公开商品页） | ✅ | C4：C25804 可采购（库存 8,697,200，阶梯价 0.0014 USD），C9999999 查无此编号 |
 | 成本报告 | ⚠️ 部分 | 器件 USD 阶梯价 + SMT 官方示例模型；PCB 报价缺数据源 → 留空不估算 |
-| 多模型实测 | ⚠️ 1/4 | 智谱 `z-ai/glm-5.3:free` 两样例通过；其余三家余额/密钥不可用 |
+| 多模型实测 | ✅ 4 家通过 | 智谱 GLM、NVIDIA、Particle AI、Prime Intellect 各 2/2 样例；DeepSeek / 通义千问 / MiniMax 因 402 余额不足未通过 |
 
 ## 与现有工具的差异
 
@@ -61,15 +69,16 @@ node bin/wish.js all --case cases/c1-minimal --reuse-spec
 ## 目录结构
 
 ```
-bin/wish.js       单入口命令行（spec / dfm / build / fabricate / verify / cost / all）
-lib/              核心模块：llm / spec / dfm / client / cost / lcsc / zip / util
-agent/            system-prompt.md、repair-prompt.md、models.json（4 家厂商）
-client/           fabricate.js：在嘉立创 EDA 客户端内执行的放置 / 实测 / 导出脚本
+bin/wish.js       单入口命令行（spec / art / dfm / build / fabricate / verify / manufacture / cost / all）
+lib/              核心模块：llm / spec / dfm / artwork / client / cost / lcsc / zip / util
+agent/            system-prompt.md、repair-prompt.md、models.json（11 个厂商键，含 7 个免费档）
+client/           fabricate.js（放置/实测/导出 Gerber）、manufacture.js（BOM + 网表 + 一致性比对）
 rules/            工艺规则常量表（39 条，规则编号 + 官方出处）
 cases/            测试案例 C1–C5（含故意违规的埋雷样例）
 bench/            多模型横向评测（samples / runs / results）
+tools/            客户端实测探针（probe-manufacture3.js 等，用于复现踩坑结论）
 vendor/           官方工程构建器 easyeda-eprj3-skill（git submodule，固定 commit 594be6e）
-docs/             立项书、目标验收表、踩坑记录
+docs/             立项书、目标验收表、踩坑记录（P-01~P-15）
 out/              运行产物（不入库）
 ```
 
@@ -87,6 +96,11 @@ out/              运行产物（不入库）
 - 「使用嘉立创彩色丝印工艺」开关没有可调 API（CS-01），需在编辑器内人工确认。
 - PCB 报价缺官方数据源（缺 `data/jlc-pcb-quote.json` 与 `JLC_OPEN_API_TOKEN`），人民币合计一律留空。
 - 立创商城数据来自公开商品页只读解析，字段缺失时留 null，不估算。
+- 图案规整只支持 PNG；JPG / 其他格式一律报「需人工处理」并要求先转 PNG，不做假成功。
+- 图案规整的阈值（颜色数上限、最小线宽）是**工程经验默认值**——官方规则表没有这两条规则，报告里显式标注，不能当作官方要求。
+- 加粗只涂「透明 / 本就是细线」的像素，被实心区域夹住的细线无法加宽；残留比例如实报告，超过不透明像素 1% 时提示人工确认。
+- 真实打样闭环（免费券下单 + 实拍）尚未完成，需本人账号在 EDA 客户端内操作。
+- 多模型实测受 OpenRouter 余额限制：DeepSeek / 通义千问 / MiniMax 三家 402 未通过，报告如实记录。
 
 原则：**不能确认的事一律显式提示，不给「假成功」。**
 

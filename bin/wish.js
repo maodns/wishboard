@@ -31,7 +31,12 @@ const argv = process.argv.slice(2);
 const cmd = argv[0];
 const args = parseArgs(argv.slice(1));
 
-if (!cmd || cmd === 'help' || args.help) {
+// `wish.js --help` / `-h` 时 cmd 本身就是 '--help'，parseArgs 只看 argv.slice(1) 会漏掉
+const wantsHelp = !cmd || cmd === 'help' || cmd === '--help' || cmd === '-h'
+  || args.help === true || args.h === true
+  || argv.includes('--help') || argv.includes('-h');
+
+if (wantsHelp) {
   console.log(`许愿板 wishboard
 
 用法：
