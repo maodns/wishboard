@@ -12,7 +12,7 @@
   "warnings": [],
   "readyState": "ready",
   "pcb": {
-    "uuid": "aa048d14fc8ce32e",
+    "uuid": "9156efd567bb9f65",
     "name": "PCB1"
   },
   "board": {
@@ -24,7 +24,7 @@
   "art": [
     {
       "id": "badge",
-      "primitiveId": "2b8049135c7c0950",
+      "primitiveId": "99287a7255d09b2a",
       "primitiveType": "Object",
       "layerId": 3,
       "fileName": "badge.png",
@@ -47,7 +47,7 @@
   "texts": [
     {
       "id": "t1",
-      "primitiveId": "358aa0b91da18759",
+      "primitiveId": "6b8f8dab4b8df8eb",
       "primitiveType": "String",
       "text": "生日快乐",
       "layerId": 3,
@@ -70,29 +70,7 @@
   ],
   "pads": [
     {
-      "primitiveId": "99c94bf49b704725e7",
-      "type": "ComponentPad",
-      "layerId": 1,
-      "bbox": {
-        "left": 171.2645,
-        "right": 203.01549999999997,
-        "top": 2615.4330000000004,
-        "bottom": 2581.4170000000004
-      }
-    },
-    {
-      "primitiveId": "99c94bf49b704725e8",
-      "type": "ComponentPad",
-      "layerId": 1,
-      "bbox": {
-        "left": 111.9445,
-        "right": 143.6955,
-        "top": 2615.4330000000004,
-        "bottom": 2581.4170000000004
-      }
-    },
-    {
-      "primitiveId": "fe2b3df883675884e7",
+      "primitiveId": "b319adac7446269be7",
       "type": "ComponentPad",
       "layerId": 1,
       "bbox": {
@@ -103,12 +81,34 @@
       }
     },
     {
-      "primitiveId": "fe2b3df883675884e8",
+      "primitiveId": "b319adac7446269be8",
       "type": "ComponentPad",
       "layerId": 1,
       "bbox": {
         "left": 230.0555,
         "right": 261.8065,
+        "top": 2615.4330000000004,
+        "bottom": 2581.4170000000004
+      }
+    },
+    {
+      "primitiveId": "b4101cd27dc0c4a5e7",
+      "type": "ComponentPad",
+      "layerId": 1,
+      "bbox": {
+        "left": 171.2645,
+        "right": 203.01549999999997,
+        "top": 2615.4330000000004,
+        "bottom": 2581.4170000000004
+      }
+    },
+    {
+      "primitiveId": "b4101cd27dc0c4a5e8",
+      "type": "ComponentPad",
+      "layerId": 1,
+      "bbox": {
+        "left": 111.9445,
+        "right": 143.6955,
         "top": 2615.4330000000004,
         "bottom": 2581.4170000000004
       }
@@ -123,12 +123,12 @@
   },
   "gerber": {
     "name": "c2-birthday-card_Gerber",
-    "size": 1646672
+    "size": 1646697
   },
   "saved": {
     "returned": true,
     "exists": true,
-    "outDir": "C:/Users/fatcat/AppData/Local/Temp/wishboard/artifacts-48496/out/",
+    "outDir": "C:/Users/fatcat/AppData/Local/Temp/wishboard/artifacts-42560/out/",
     "outName": "c2-birthday-card_Gerber.zip"
   },
   "documentSaved": true

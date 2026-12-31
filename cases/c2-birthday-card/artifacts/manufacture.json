@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-12-31T15:18:49.735Z",
+  "case": "c2-birthday-card",
+  "docs": {
+    "page": {
+      "uuid": "1074d2da85dfd0bc",
+      "name": "P1"
+    },
+    "schematicUuid": "a72400fa3fe14dd0",
+    "pcb": {
+      "uuid": "9156efd567bb9f65",
+      "name": "PCB1"
+    }
+  },
+  "consistent": {
+    "ok": true,
+    "timeout": false
+  },
+  "files": {
+    "bomSch": {
+      "outName": "c2-birthday-card_BOM_sch.csv",
+      "size": 256,
+      "type": null,
+      "savedReturn": true,
+      "exists": true
+    },
+    "netlistSch": {
+      "outName": "c2-birthday-card_Netlist_sch.enet",
+      "size": 4416,
+      "type": "text/plain",
+      "savedReturn": true,
+      "exists": true
+    },
+    "bomPcb": {
+      "outName": "c2-birthday-card_BOM_pcb.csv",
+      "size": 260,
+      "type": "text/csv",
+      "savedReturn": true,
+      "exists": true
+    },
+    "netlistPcb": {
+      "outName": "c2-birthday-card_Netlist_pcb.enet",
+      "size": 3009,
+      "type": null,
+      "savedReturn": true,
+      "exists": true
+    }
+  },
+  "comparison": {
+    "ok": true,
+    "isArray": true,
+    "diffCount": 0,
+    "diffs": [],
+    "note": "空数组 = 原理图与 PCB 网表完全一致"
+  },
+  "bom": {
+    "sch": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t2\tRES\tJ1,J2\tR0603\t\t\t\t\t\n",
+    "pcb": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t2\tR0603\tJ1,J2\tR0603\t\t\t\t\t\n"
+  },
+  "warnings": [],
+  "ok": true
+}

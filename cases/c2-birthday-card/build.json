@@ -1,5 +1,5 @@
 {
-  "dir": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c2-birthday-card\\out\\project-20261231-151733",
+  "dir": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c2-birthday-card\\out\\project-20261231-231800",
   "design": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c2-birthday-card\\design.json",
   "name": "c2-birthday-card",
   "schematic": {
@@ -42,8 +42,8 @@
       "lcsc": null
     }
   ],
-  "elapsed_ms": 141,
-  "generatedAt": "2026-12-31T07:17:34.374Z",
+  "elapsed_ms": 177,
+  "generatedAt": "2026-12-31T15:18:00.753Z",
   "issues": [],
   "validate": {
     "errors": [],
@@ -126,7 +126,7 @@
     "sheets": [
       {
         "sheet": "Schematic1/P1",
-        "file": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c2-birthday-card\\out\\project-20261231-151733\\sch\\Schematic1\\P1.esch2",
+        "file": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c2-birthday-card\\out\\project-20261231-231800\\sch\\Schematic1\\P1.esch2",
         "findings": [],
         "score": 100,
         "counts": {
