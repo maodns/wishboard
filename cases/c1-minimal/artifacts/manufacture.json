@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-12-31T15:01:37.734Z",
+  "case": "c1-minimal",
+  "docs": {
+    "page": {
+      "uuid": "abdcea407d537fc8",
+      "name": "P1"
+    },
+    "schematicUuid": "90a4c781949f1244",
+    "pcb": {
+      "uuid": "4ce0ba3da505bc0c",
+      "name": "PCB1"
+    }
+  },
+  "consistent": {
+    "ok": true,
+    "timeout": false
+  },
+  "files": {
+    "bomSch": {
+      "outName": "c1-minimal_BOM_sch.csv",
+      "size": 250,
+      "type": null,
+      "savedReturn": true,
+      "exists": true
+    },
+    "netlistSch": {
+      "outName": "c1-minimal_Netlist_sch.enet",
+      "size": 2759,
+      "type": "text/plain",
+      "savedReturn": true,
+      "exists": true
+    },
+    "bomPcb": {
+      "outName": "c1-minimal_BOM_pcb.csv",
+      "size": 254,
+      "type": "text/csv",
+      "savedReturn": true,
+      "exists": true
+    },
+    "netlistPcb": {
+      "outName": "c1-minimal_Netlist_pcb.enet",
+      "size": 1929,
+      "type": null,
+      "savedReturn": true,
+      "exists": true
+    }
+  },
+  "comparison": {
+    "ok": true,
+    "isArray": true,
+    "diffCount": 0,
+    "diffs": [],
+    "note": "空数组 = 原理图与 PCB 网表完全一致"
+  },
+  "bom": {
+    "sch": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t1\tRES\tR1\tR0603\t\t\t\t\t\n",
+    "pcb": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t1\tR0603\tR1\tR0603\t\t\t\t\t\n"
+  },
+  "warnings": [],
+  "ok": true
+}

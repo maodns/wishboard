@@ -43,6 +43,56 @@
       "directBaseUrl": "https://api.minimaxi.com/v1/text/chatcompletion_v2",
       "directModel": "MiniMax-M1",
       "availability": "本机 2026-12-31 实测：OpenRouter 402 余额不足；直连 MINIMAX_API_KEY 余额不足（1008）"
+    },
+    "nvidia": {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "availability": "OpenRouter 免费档可用（本机 2026-12-31 实测 200，5.1s 响应）"
+    },
+    "nvidia-lightning": {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "availability": "OpenRouter 免费档可用（本机 2026-12-31 实测 200，2.7s 响应）"
+    },
+    "google": {
+      "vendor": "Google",
+      "model": "google/gemma-4-31b-it:free",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "availability": "OpenRouter 免费档；本机 2026-12-31 实测遇 429 临时限流，需退避重试"
+    },
+    "liquid": {
+      "vendor": "LiquidAI",
+      "model": "liquid/lfm-3-1.7b:free",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "availability": "OpenRouter 免费档可用（本机 2026-12-31 实测 200；1.7B 小模型，复杂 JSON 稳定性待验证）"
+    },
+    "particle": {
+      "vendor": "Particle AI",
+      "model": "particle-ai/particle-1:free",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "availability": "OpenRouter 免费档可用（本机 2026-12-31 实测 200，1.9s 响应）"
+    },
+    "prime": {
+      "vendor": "Prime Intellect",
+      "model": "prime-intellect/intellect-4:free",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "availability": "OpenRouter 免费档可用（本机 2026-12-31 实测 200，1.9s 响应）"
+    },
+    "recursive": {
+      "vendor": "Recursive",
+      "model": "recursive/flint-v1.1:free",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "availability": "OpenRouter 免费档可用（本机 2026-12-31 实测 200，2.9s 响应）"
     }
-  }
+  },
+  "freeTierNote": "2026-12-31 实测：OpenRouter 账户未充值，付费模型一律 402；:free 档共 14 个模型可用（覆盖 Z.ai / NVIDIA / Google / LiquidAI / Particle AI / Prime Intellect / Recursive 等厂商）。免费档会 429 限流，lib/llm.js 已按 Retry-After 退避重试。评测只计实测通过，失败如实记录。"
 }

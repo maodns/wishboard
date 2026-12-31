@@ -86,7 +86,40 @@ for (const vendor of vendors) {
 }
 
 // 汇总 markdown
-const md = ['# 多模型实测结果（自动生成）', '', `生成时间：${new Date().toISOString()}`, '', '| 厂商 | 模型 | 样例 | 结果 | 耗时 | 自修复轮数 | schema 错 | blocker | openQuestions | 备注 |', '|---|---|---|---|---|---|---|---|---|---|'];
-for (const r of rows) md.push(`| ${r.vendorName} | ${r.model} | ${r.sample} | ${r.ok ? '通过' : '未通过'} | ${(r.ms / 1000).toFixed(1)}s | ${r.attempts ?? '-'} | ${r.schemaErrors ?? '-'} | ${r.blockers ?? '-'} | ${r.openQuestions ?? '-'} | ${r.error ? r.error.replace(/\|/g, '/').slice(0, 120) : ''} |`);
+// 注意：不能只汇总本次 rows —— 单跑一家（--vendor）时会把其他家的历史结果从 SUMMARY.md 里抹掉。
+// 正确做法：以 bench/results/ 目录下**所有**结果文件为准，本次跑完的覆盖同名旧文件。
+const allRecs = [];
+for (const f of fs.readdirSync(resultsDir)) {
+  if (!/^[a-z0-9-]+-[a-z0-9-]+\.json$/i.test(f)) continue;
+  try {
+    const rec = JSON.parse(fs.readFileSync(path.join(resultsDir, f), 'utf8'));
+    if (rec && rec.vendor && rec.sample) allRecs.push(rec);
+  } catch (e) { /* 坏文件跳过 */ }
+}
+const vendorOrder = Object.keys(models);
+allRecs.sort((a, b) => {
+  const dv = vendorOrder.indexOf(a.vendor) - vendorOrder.indexOf(b.vendor);
+  if (dv !== 0) return dv;
+  return String(a.sample).localeCompare(String(b.sample));
+});
+
+const md = ['# 多模型实测结果（自动生成）', '', `生成时间：${new Date().toISOString()}`, '', '> 口径：同一作品版本 + 同一组测试样例，只计实测通过；失败（余额不足 / 限流 / 超时）如实记录，不算通过。', '> 本表汇总 `bench/results/` 下全部结果文件；单跑某一家不会抹掉其他家的历史记录。', '', '| 厂商 | 模型 | 样例 | 结果 | 耗时 | 自修复轮数 | schema 错 | blocker | openQuestions | 备注 |', '|---|---|---|---|---|---|---|---|---|---|'];
+for (const r of allRecs) md.push(`| ${r.vendorName} | ${r.model} | ${r.sample} | ${r.ok ? '通过' : '未通过'} | ${((r.ms || 0) / 1000).toFixed(1)}s | ${r.attempts ?? '-'} | ${r.schemaErrors ?? '-'} | ${r.blockers ?? '-'} | ${r.openQuestions ?? '-'} | ${r.error ? r.error.replace(/\|/g, '/').replace(/\s+/g, ' ').slice(0, 120) : ''} |`);
+
+// 厂商级统计：按厂商去重（同一厂商多个模型算一家）
+const byVendor = new Map();
+for (const r of allRecs) {
+  const key = r.vendorName || r.vendor;
+  if (!byVendor.has(key)) byVendor.set(key, { vendor: key, models: new Set(), pass: 0, total: 0 });
+  const v = byVendor.get(key);
+  v.models.add(r.model);
+  v.total += 1;
+  if (r.ok) v.pass += 1;
+}
+const passedVendors = [...byVendor.values()].filter((v) => v.pass > 0);
+md.push('', '## 厂商级汇总', '', `- 参测厂商 ${byVendor.size} 家，其中**实测通过 ${passedVendors.length} 家**：${passedVendors.map((v) => v.vendor).join('、') || '无'}`);
+md.push(`- 通过厂商使用的模型：${passedVendors.map((v) => `${v.vendor}（${[...v.models].join(' / ')}）`).join('；') || '无'}`);
+md.push(`- 未通过厂商：${[...byVendor.values()].filter((v) => v.pass === 0).map((v) => `${v.vendor}（${v.total} 次全败）`).join('、') || '无'}`);
+
 fs.writeFileSync(path.join(resultsDir, 'SUMMARY.md'), md.join('\n') + '\n', 'utf8');
 console.log('\n已写 bench/results/SUMMARY.md');

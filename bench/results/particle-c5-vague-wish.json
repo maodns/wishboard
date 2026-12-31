@@ -1,0 +1,16 @@
+{
+  "vendor": "particle",
+  "vendorName": "Particle AI",
+  "model": "particle-ai/particle-1:free",
+  "sample": "c5-vague-wish",
+  "ok": true,
+  "ms": 83530,
+  "attempts": 1,
+  "schemaErrors": 0,
+  "blockers": 0,
+  "manual": 13,
+  "error": null,
+  "at": "2026-12-31T14:50:45.126Z",
+  "openQuestions": 4,
+  "board": "30x22mm"
+}

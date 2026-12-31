@@ -1,0 +1,16 @@
+{
+  "vendor": "particle",
+  "vendorName": "Particle AI",
+  "model": "particle-ai/particle-1:free",
+  "sample": "c2-birthday-card",
+  "ok": true,
+  "ms": 34073,
+  "attempts": 1,
+  "schemaErrors": 0,
+  "blockers": 0,
+  "manual": 13,
+  "error": null,
+  "at": "2026-12-31T14:49:21.579Z",
+  "openQuestions": 2,
+  "board": "50x70mm"
+}

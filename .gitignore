@@ -10,3 +10,5 @@ Thumbs.db
 cases/*/artifacts/active-project.json
 # 评测时从 bench/samples 复制的临时运行目录（只保留 samples / results）
 bench/runs/
+# 客户端探针临时产物
+.probe-out/

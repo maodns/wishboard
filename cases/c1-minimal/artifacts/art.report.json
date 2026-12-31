@@ -1,0 +1,138 @@
+{
+  "generatedAt": "2026-12-31T14:52:01.701Z",
+  "origin": "engineering",
+  "originNote": "官方规则表未规定彩色丝印图案的颜色数上限与最小线宽；本报告所有阈值均为工程经验默认值，minLineMm 参考 SILK-01 字符粗细口径（0.15mm），不能当作官方图案要求。",
+  "applied": false,
+  "items": [
+    {
+      "id": "badge",
+      "source": "art/badge.png",
+      "regularized": "artifacts/art/badge.reg.png",
+      "compare": "artifacts/art/badge.compare.png",
+      "params": {
+        "maxColors": 8,
+        "minLineMm": 0.15,
+        "alphaCutoff": 128,
+        "minAreaFactor": 1,
+        "widthMm": 50,
+        "heightMm": 50,
+        "mmPerPx": 0.048828,
+        "minLinePx": 4,
+        "minAreaPx": 16
+      },
+      "palette": [
+        {
+          "r": 7,
+          "g": 36,
+          "b": 77,
+          "hex": "#07244d",
+          "pixels": 161082
+        },
+        {
+          "r": 29,
+          "g": 41,
+          "b": 71,
+          "hex": "#1d2947",
+          "pixels": 10066
+        },
+        {
+          "r": 149,
+          "g": 105,
+          "b": 94,
+          "hex": "#95695e",
+          "pixels": 10066
+        },
+        {
+          "r": 239,
+          "g": 93,
+          "b": 26,
+          "hex": "#ef5d1a",
+          "pixels": 20132
+        },
+        {
+          "r": 245,
+          "g": 97,
+          "b": 28,
+          "hex": "#f5611c",
+          "pixels": 40254
+        },
+        {
+          "r": 247,
+          "g": 246,
+          "b": 245,
+          "hex": "#f7f6f5",
+          "pixels": 80518
+        },
+        {
+          "r": 253,
+          "g": 253,
+          "b": 253,
+          "hex": "#fdfdfd",
+          "pixels": 315878
+        },
+        {
+          "r": 254,
+          "g": 254,
+          "b": 253,
+          "hex": "#fefefd",
+          "pixels": 410580
+        }
+      ],
+      "steps": [
+        {
+          "step": "alpha-binarize",
+          "cutoff": 128,
+          "changedPixels": 0
+        },
+        {
+          "step": "quantize",
+          "maxColors": 8,
+          "paletteSize": 8,
+          "changedPixels": 902707
+        },
+        {
+          "step": "despeckle",
+          "components": 21598,
+          "removed": 19400,
+          "removedPx": 57042,
+          "minAreaPx": 16
+        },
+        {
+          "step": "min-line-width",
+          "thinPixels": 43954,
+          "painted": 49674,
+          "passes": 3,
+          "minLinePx": 4
+        }
+      ],
+      "before": {
+        "colors": 30399,
+        "widthPx": 1024,
+        "heightPx": 1024,
+        "bytes": 1199317,
+        "thinPixels": 3772,
+        "semiTransparent": 0
+      },
+      "after": {
+        "colors": 8,
+        "widthPx": 1024,
+        "heightPx": 1024,
+        "bytes": 134095,
+        "thinPixels": 2392,
+        "semiTransparent": 0
+      },
+      "thinCompare": {
+        "beforeThicken": 43954,
+        "afterThicken": 2392,
+        "reduced": 41562,
+        "reducedPct": 94.6
+      },
+      "thinResidual": {
+        "pixels": 2392,
+        "pctOfOpaque": 0.23,
+        "note": "残留细线在 1% 以内（多为被实心区域夹住、无法加宽的边界），可接受"
+      }
+    }
+  ],
+  "manual": []
+}

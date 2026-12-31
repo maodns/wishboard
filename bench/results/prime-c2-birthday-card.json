@@ -1,0 +1,16 @@
+{
+  "vendor": "prime",
+  "vendorName": "Prime Intellect",
+  "model": "prime-intellect/intellect-4:free",
+  "sample": "c2-birthday-card",
+  "ok": true,
+  "ms": 64350,
+  "attempts": 1,
+  "schemaErrors": 0,
+  "blockers": 0,
+  "manual": 13,
+  "error": null,
+  "at": "2026-12-31T14:51:49.871Z",
+  "openQuestions": 4,
+  "board": "50x70mm"
+}

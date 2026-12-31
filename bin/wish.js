@@ -3,6 +3,7 @@
 // 许愿板命令行入口。
 //
 //   node bin/wish.js spec       --case cases/<name> [--model deepseek] [--max-repair 2]
+//   node bin/wish.js art        --case cases/<name> [--max-colors 8] [--min-line-mm 0.15] [--apply]
 //   node bin/wish.js dfm        --case cases/<name>
 //   node bin/wish.js build      --case cases/<name>
 //   node bin/wish.js fabricate  --case cases/<name>
@@ -10,7 +11,7 @@
 //   node bin/wish.js cost       --case cases/<name>
 //   node bin/wish.js all        --case cases/<name> [--model deepseek] [--reuse-spec]
 //
-// 流程：许愿 →（模型）规格 → 工艺规则自检 → 工程 → 客户端放置/实测/导出 → 产物校验 → 成本与可采购性。
+// 流程：许愿 →（模型）规格 → 图案规整 → 工艺规则自检 → 工程 → 客户端放置/实测/导出 → 产物校验 → 成本与可采购性。
 
 const fs = require('fs');
 const path = require('path');
@@ -23,6 +24,7 @@ const dfm = require('../lib/dfm');
 const client = require('../lib/client');
 const llm = require('../lib/llm');
 const costLib = require('../lib/cost');
+const artwork = require('../lib/artwork');
 
 const repoRoot = path.resolve(__dirname, '..');
 const argv = process.argv.slice(2);
@@ -37,18 +39,25 @@ if (!cmd || cmd === 'help' || args.help) {
 
 命令：
   spec       调模型把许愿变成规格，并做规格级工艺自检（必要时让模型自修复）
+  art        图案规整：限色 / 去细碎纹理 / 限最小线宽，产出规整图与前后对比图
   dfm        只对已有 spec.json 重跑规格级工艺自检
   build      规格 → design.json → 嘉立创 EDA 工程（调用 vendor/easyeda-eprj3-skill）
   fabricate  客户端内放置图案/文字、实测几何、导出带彩色丝印制造文件的 Gerber
   verify     产物级校验（压缩包内容 + Gerber 格式 + 实测几何规则）
+  manufacture 导出 BOM + 网表，并比对原理图 ↔ PCB 网表一致性
   cost       成本与可采购性报告
   all        以上全部（默认重新生成规格；加 --reuse-spec 则沿用已有 spec.json）
 
 选项：
-  --model <key>     agent/models.json 里的厂商键（deepseek / qwen / glm / minimax）
+  --model <key>     agent/models.json 里的厂商键（deepseek / qwen / glm / minimax / nvidia / ...）
   --max-repair <n>  模型自修复轮数上限（默认 2）
   --reuse-spec      all 模式下沿用已有 spec.json，不调模型
   --cli <path>      lceda-pro 可执行文件（默认走 PATH 或 LCEDA_PRO_CLI）
+
+art 专用：
+  --max-colors <n>    颜色数上限（默认 8；工程经验值，官方未规定）
+  --min-line-mm <x>   最小线宽 mm（默认 0.15；工程经验值，参考 SILK-01 字符粗细口径）
+  --apply             把 spec.json 里的 art[].file 改成规整后的图（默认只产出，不改规格）
 `);
   process.exit(0);
 }
@@ -274,6 +283,132 @@ function stripFindings(sum) {
   };
 }
 
+// ============================================================ art：图案规整（A2）
+// 产出：artifacts/art/<id>.reg.png（规整图）、artifacts/art/<id>.compare.png（前后对比）
+//       artifacts/art.report.json + artifacts/art.report.md
+// 默认**不改动 spec.json**：规整是可选步骤，是否采用由人决定；加 --apply 才把 art[].file 指向规整图。
+function runArt() {
+  const spec = loadSpec();
+  fs.mkdirSync(path.join(artifactsDir, 'art'), { recursive: true });
+
+  const maxColors = args['max-colors'] === undefined ? undefined : Number(args['max-colors']);
+  const minLineMm = args['min-line-mm'] === undefined ? undefined : Number(args['min-line-mm']);
+  const apply = !!args.apply;
+
+  const items = [];
+  const manual = [];
+
+  spec.art.forEach((a) => {
+    const src = p(a.file);
+    if (!exists(src)) {
+      manual.push({ id: a.id, file: a.file, reason: '素材文件不存在' });
+      return;
+    }
+    let r;
+    try {
+      r = artwork.regularize(src, {
+        widthMm: a.widthMm,
+        heightMm: a.heightMm,
+        ...(maxColors !== undefined ? { maxColors } : {}),
+        ...(minLineMm !== undefined ? { minLineMm } : {})
+      });
+    } catch (e) {
+      manual.push({ id: a.id, file: a.file, reason: `规整失败：${e && e.message ? e.message : e}` });
+      return;
+    }
+    if (!r.ok) {
+      manual.push({ id: a.id, file: a.file, reason: r.reason });
+      return;
+    }
+
+    const base = path.basename(a.file).replace(/\.[^.]+$/, '');
+    const regRel = path.join('artifacts', 'art', `${base}.reg.png`);
+    const cmpRel = path.join('artifacts', 'art', `${base}.compare.png`);
+    fs.writeFileSync(p(regRel), r.output.buffer);
+    fs.writeFileSync(p(cmpRel), artwork.encodePng(r.compare.image));
+
+    items.push({
+      id: a.id,
+      source: a.file,
+      regularized: regRel.replace(/\\/g, '/'),
+      compare: cmpRel.replace(/\\/g, '/'),
+      params: r.params,
+      palette: r.palette,
+      steps: r.steps,
+      before: r.before,
+      after: r.after,
+      thinCompare: r.thinCompare,
+      thinResidual: r.thinResidual
+    });
+
+    if (apply) a.file = regRel.replace(/\\/g, '/');
+  });
+
+  const report = {
+    generatedAt: new Date().toISOString(),
+    origin: 'engineering',
+    originNote: '官方规则表未规定彩色丝印图案的颜色数上限与最小线宽；本报告所有阈值均为工程经验默认值，minLineMm 参考 SILK-01 字符粗细口径（0.15mm），不能当作官方图案要求。',
+    applied: apply,
+    items,
+    manual
+  };
+  writeJson(path.join(artifactsDir, 'art.report.json'), report);
+
+  const md = [];
+  md.push('# 图案规整报告（A2）');
+  md.push('');
+  md.push(`- 生成时间：${report.generatedAt}`);
+  md.push(`- 口径：**工程经验**。官方规则表未规定彩色丝印图案的颜色数上限与最小线宽；阈值参考 SILK-01 字符粗细口径（0.15mm），不能当作官方图案要求。`);
+  md.push(`- 是否已写回 spec.json：${apply ? '是（art[].file 已指向规整图）' : '否（只产出，未改规格）'}`);
+  md.push('');
+  if (manual.length) {
+    md.push('## 需人工处理');
+    md.push('');
+    manual.forEach((m) => md.push(`- **${m.id}**（${m.file}）：${m.reason}`));
+    md.push('');
+  }
+  items.forEach((it) => {
+    md.push(`## ${it.id}`);
+    md.push('');
+    md.push(`- 输入：${it.source} → 规整图：\`${it.regularized}\`；前后对比：\`${it.compare}\``);
+    md.push(`- 参数：最多 ${it.params.maxColors} 色、最小线宽 ${it.params.minLineMm}mm、alpha 阈值 ${it.params.alphaCutoff}`);
+    if (it.params.mmPerPx) {
+      md.push(`- 换算：放置 ${it.params.widthMm}×${it.params.heightMm}mm / ${it.before.widthPx}×${it.before.heightPx}px = ${it.params.mmPerPx} mm/px → 最小线宽 ${it.params.minLinePx}px、最小色块 ${it.params.minAreaPx}px²`);
+    } else {
+      md.push('- ⚠️ 规格里没有图案放置尺寸，无法把 mm 阈值换算成像素；细线与细碎纹理两步已跳过');
+    }
+    md.push(`- 颜色数：${it.before.colors} → **${it.after.colors}**（调色板：${it.palette.map((c) => c.hex).join(' ')}）`);
+    md.push(`- 文件大小：${it.before.bytes} → ${it.after.bytes} 字节`);
+    if (it.thinCompare) {
+      md.push(`- 细线（限色去碎后）：${it.thinCompare.beforeThicken} → **${it.thinCompare.afterThicken}** 像素（减少 ${it.thinCompare.reducedPct}%）`);
+    }
+    md.push(`- 残留细线：${it.thinResidual.pixels} 像素（占不透明像素 ${it.thinResidual.pctOfOpaque}%）——${it.thinResidual.note}`);
+    md.push('- 步骤：');
+    it.steps.forEach((s) => md.push(`  - ${JSON.stringify(s)}`));
+    md.push('');
+  });
+  fs.writeFileSync(path.join(artifactsDir, 'art.report.md'), md.join('\n') + '\n', 'utf8');
+
+  if (apply) {
+    writeJson(p('spec.json'), spec);
+  }
+
+  console.log(JSON.stringify({
+    stage: 'art',
+    ok: manual.length === 0,
+    regularized: items.length,
+    manual: manual.length,
+    applied: apply,
+    report: path.join(artifactsDir, 'art.report.md')
+  }, null, 2));
+
+  if (manual.length) {
+    manual.forEach((m) => console.error(`  - ${m.id}：${m.reason}`));
+    process.exit(1);
+  }
+  return spec;
+}
+
 // ============================================================ dfm：只重跑规格级自检
 function runDfm() {
   const spec = loadSpec();
@@ -484,6 +619,133 @@ function runVerify() {
   return spec;
 }
 
+// ============================================================ manufacture：BOM + 网表 + 一致性比对（A8）
+function runManufacture() {
+  const spec = loadSpec();
+  const actFile = activeProjectFile();
+  if (!exists(actFile)) fail('找不到构建记录 artifacts/active-project.json，先运行 build');
+  const active = readJson(actFile);
+  const projectPath = active.eprj;
+  if (!projectPath || !exists(projectPath)) fail('构建记录里的工程文件不存在：' + projectPath + '，请重新运行 build');
+
+  const cli = args.cli ? String(args.cli) : undefined;
+  const pre = client.preflight(cli);
+  const doctorOk = pre.doctor && pre.doctor.value ? pre.doctor.value.connected !== false : true;
+  if (!doctorOk) {
+    console.error(JSON.stringify(pre.doctor, null, 2));
+    fail('lceda-pro doctor 未通过：客户端没连上');
+  }
+
+  const name = projectName();
+  const body = fs.readFileSync(path.join(repoRoot, 'client', 'manufacture.js'), 'utf8');
+  const res = client.runInClient({
+    cli,
+    projectPath,
+    body,
+    args: { caseName: name },
+    artSrc: [],
+    outName: `${name}_manufacture.zip`,
+    mode: 'offline',
+    backDir: artifactsDir
+  });
+
+  writeJson(path.join(artifactsDir, 'manufacture.log.json'), { ok: res.ok, log: res.log, error: res.error || null });
+  if (!res.ok) {
+    console.error('客户端执行失败：' + JSON.stringify(res.error || res).slice(0, 1500));
+    process.exit(1);
+  }
+
+  const v = res.value;
+  const files = v.files || {};
+  const cmp = v.comparison || {};
+  const missing = Object.entries(files).filter(([, f]) => !f || !f.exists).map(([k]) => k);
+
+  const report = {
+    generatedAt: new Date().toISOString(),
+    case: name,
+    docs: v.docs,
+    consistent: v.consistent,
+    files,
+    comparison: cmp,
+    bom: { sch: v.bom ? v.bom.sch : null, pcb: v.bom ? v.bom.pcb : null },
+    warnings: v.warnings || [],
+    ok: missing.length === 0 && cmp.ok === true
+  };
+  writeJson(path.join(artifactsDir, 'manufacture.json'), report);
+
+  const md = [];
+  md.push('# 制造资料导出报告（A8）');
+  md.push('');
+  md.push(`- 生成时间：${report.generatedAt}`);
+  md.push(`- 结论：${report.ok ? 'BOM / 网表齐全，且原理图与 PCB 网表一致' : '有缺失或网表不一致，见下'}`);
+  md.push(`- 画布一致性屏障：${v.consistent ? (v.consistent.ok ? '通过' : `未通过（timeout=${v.consistent.timeout}）`) : '未执行'}`);
+  md.push('');
+  md.push('## 文件');
+  md.push('');
+  md.push('| 文件 | 大小 | 落盘二次确认 |');
+  md.push('|---|---|---|');
+  const label = { bomSch: '原理图 BOM', netlistSch: '原理图网表', bomPcb: 'PCB BOM', netlistPcb: 'PCB 网表' };
+  ['bomSch', 'netlistSch', 'bomPcb', 'netlistPcb'].forEach((k) => {
+    const f = files[k];
+    md.push(`| ${label[k]}（${f ? f.outName : '缺失'}） | ${f ? f.size + ' 字节' : '-'} | ${f && f.exists ? '已确认存在' : '**未确认**'} |`);
+  });
+  md.push('');
+  md.push('## 网表一致性');
+  md.push('');
+  if (cmp.error) {
+    md.push(`- ❌ 比对失败：${cmp.error}`);
+  } else {
+    md.push(`- 原理图文档 uuid \`${v.docs ? v.docs.schematicUuid : '?'}\` ↔ PCB \`${v.docs && v.docs.pcb ? v.docs.pcb.uuid : '?'}\``);
+    md.push(`- 差异条数：**${cmp.diffCount}**（0 = 完全一致）`);
+    if (cmp.diffs && cmp.diffs.length) {
+      md.push('- 差异明细：');
+      cmp.diffs.forEach((d) => md.push(`  - ${d.type} / ${d.object}：网表1=${JSON.stringify(d.netlist1Name)}，网表2=${JSON.stringify(d.netlist2Name)}`));
+    }
+  }
+  md.push('');
+  md.push('## BOM 内容');
+  md.push('');
+  md.push('### 原理图 BOM');
+  md.push('```');
+  md.push(String(report.bom.sch || '（空）').trim());
+  md.push('```');
+  md.push('');
+  md.push('### PCB BOM');
+  md.push('```');
+  md.push(String(report.bom.pcb || '（空）').trim());
+  md.push('```');
+  md.push('');
+  if (report.warnings.length) {
+    md.push('## 警告');
+    md.push('');
+    report.warnings.forEach((w) => md.push(`- ${w}`));
+    md.push('');
+  }
+  md.push('## 口径说明');
+  md.push('');
+  md.push('- BOM csv 为带 BOM 的 UTF-16LE 制表符分隔文本（实测），不能按后缀当逗号分隔读。');
+  md.push('- 网表类型必须传枚举 value（`JLCEDA`），传枚举名返回 undefined（实测）。');
+  md.push('- 网表对比入参是**原理图文档 uuid**（图页的 `parentSchematicUuid`），传图页 uuid 会报「未找到文档」（实测）。');
+  fs.writeFileSync(path.join(artifactsDir, 'manufacture.md'), md.join('\n') + '\n', 'utf8');
+
+  console.log(JSON.stringify({
+    stage: 'manufacture',
+    ok: report.ok,
+    files: Object.keys(files).filter((k) => files[k] && files[k].exists).length,
+    missing,
+    netlistDiff: cmp.diffCount === undefined ? null : cmp.diffCount,
+    warnings: report.warnings,
+    report: path.join(artifactsDir, 'manufacture.md')
+  }, null, 2));
+
+  if (!report.ok) {
+    if (missing.length) console.error(`  缺失文件：${missing.join('、')}`);
+    if (cmp.ok !== true) console.error(`  网表不一致或比对失败：${cmp.error || `差异 ${cmp.diffCount} 条`}`);
+    process.exit(1);
+  }
+  return spec;
+}
+
 // ============================================================ cost：成本与可采购性
 async function runCost() {
   const spec = loadSpec();
@@ -504,6 +766,8 @@ async function runCost() {
 (async () => {
   if (cmd === 'spec') {
     await runSpec();
+  } else if (cmd === 'art') {
+    runArt();
   } else if (cmd === 'dfm') {
     runDfm();
   } else if (cmd === 'build') {
@@ -512,6 +776,8 @@ async function runCost() {
     runFabricate();
   } else if (cmd === 'verify') {
     runVerify();
+  } else if (cmd === 'manufacture') {
+    runManufacture();
   } else if (cmd === 'cost') {
     await runCost();
   } else if (cmd === 'all') {
@@ -523,9 +789,12 @@ async function runCost() {
       await runSpec();
       runDfm();
     }
+    // 图案规整放在 build 之前：规整只产出图与报告，默认不改 spec.json（要采用需显式跑 art --apply）
+    if (args.art === true || args['with-art'] === true) runArt();
     runBuild();
     runFabricate();
     runVerify();
+    runManufacture();
     await runCost();
     console.log('全部阶段完成。');
   } else {
