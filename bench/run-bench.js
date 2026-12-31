@@ -48,7 +48,8 @@ for (const vendor of vendors) {
     fs.rmSync(runDir, { recursive: true, force: true });
     copyDir(path.join(samplesDir, c), runDir);
     const started = Date.now();
-    const r = spawnSync(process.execPath, [path.join(repoRoot, 'bin', 'wish.js'), 'spec', '--case', runDir, '--model', vendor], { encoding: 'utf8', timeout: 600000 });
+    const TIMEOUT_MS = 600000;
+    const r = spawnSync(process.execPath, [path.join(repoRoot, 'bin', 'wish.js'), 'spec', '--case', runDir, '--model', vendor], { encoding: 'utf8', timeout: TIMEOUT_MS });
     const ms = Date.now() - started;
     let out = null;
     try {
@@ -57,6 +58,23 @@ for (const vendor of vendors) {
       const b = s.lastIndexOf('}');
       if (a >= 0 && b > a) out = JSON.parse(s.slice(a, b + 1));
     } catch (e) { /* 非 JSON 输出 */ }
+
+    // 失败原因必须写清楚：超时被杀时 stdout/stderr 都是空的，原来会记成 error:""（等于没记）。
+    // spawnSync 超时返回 r.error.code === 'ETIMEDOUT'（或 signal 为 SIGTERM）。
+    let errorText = null;
+    if (!rec0Ok(out)) {
+      if (out && out.error) {
+        errorText = out.error;
+      } else if (r.error && (r.error.code === 'ETIMEDOUT' || /timed out/i.test(String(r.error.message)))) {
+        errorText = `超时：单样例超过 ${TIMEOUT_MS / 1000}s 被终止（模型接口限流退避或无响应），未取得结果`;
+      } else if (r.signal) {
+        errorText = `子进程被信号 ${r.signal} 终止`;
+      } else {
+        const tail = String(r.stderr || r.stdout || '').trim().slice(0, 400);
+        errorText = tail || `子进程退出码 ${r.status}，无输出`;
+      }
+    }
+
     const rec = {
       vendor,
       vendorName: v.vendor,
@@ -68,7 +86,7 @@ for (const vendor of vendors) {
       schemaErrors: out ? out.schemaErrors : null,
       blockers: out ? out.blockers : null,
       manual: out ? out.manual : null,
-      error: rec0Ok(out) ? null : (out && out.error) ? out.error : (r.status === 0 ? null : String(r.stderr || r.stdout || '').trim().slice(0, 400)),
+      error: errorText,
       at: new Date().toISOString()
     };
     const runSpecPath = path.join(runDir, 'spec.json');

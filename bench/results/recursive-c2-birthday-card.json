@@ -9,6 +9,6 @@
   "schemaErrors": null,
   "blockers": null,
   "manual": null,
-  "error": "",
+  "error": "超时：单样例超过 600s 被终止（模型接口限流退避或无响应），未取得结果",
   "at": "2026-12-31T15:03:46.050Z"
 }
