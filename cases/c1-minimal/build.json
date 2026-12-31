@@ -1,0 +1,150 @@
+{
+  "dir": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\project",
+  "design": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\design.json",
+  "name": "wishboard-c1",
+  "schematic": {
+    "parts": 1,
+    "blocks": [],
+    "wiring": "ai-authored",
+    "segments": 0,
+    "flags": 0,
+    "ports": 0,
+    "layout": {
+      "strategy": "ai-authored"
+    }
+  },
+  "pcb": {
+    "parts": 1,
+    "mode": "routed",
+    "source": "record-emitter",
+    "layout": "ai-authored",
+    "tracks": 0,
+    "vias": 0,
+    "board": {
+      "width": 3150,
+      "height": 3150
+    },
+    "rats": 0
+  },
+  "bom": [
+    {
+      "ref": "R1",
+      "device": null,
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": null
+    }
+  ],
+  "elapsed_ms": 73,
+  "generatedAt": "2026-12-31T03:03:00.934Z",
+  "issues": [],
+  "validate": {
+    "errors": [],
+    "warnings": []
+  },
+  "erc": {
+    "errors": [],
+    "warnings": [],
+    "stats": {
+      "sheets": [
+        {
+          "sheet": "Schematic1/P1",
+          "components": 2,
+          "pins": 2,
+          "nets": 0,
+          "unconnected": 2
+        }
+      ],
+      "pcbs": [
+        {
+          "pcb": "PCB1",
+          "pads": 2,
+          "nets": 0
+        }
+      ]
+    }
+  },
+  "netcheck": {
+    "match": true,
+    "summary": {
+      "schematic": {
+        "pins": 0,
+        "nets": 0,
+        "parts": 1
+      },
+      "pcb": [
+        {
+          "pcb": "PCB1",
+          "pads": 2
+        }
+      ],
+      "unconnected": 0
+    },
+    "issues": []
+  },
+  "audit": {
+    "ok": true,
+    "specAvailable": true,
+    "netcheck": {
+      "match": true,
+      "summary": {
+        "schematic": {
+          "pins": 0,
+          "nets": 0,
+          "parts": 1
+        },
+        "pcb": [
+          {
+            "pcb": "PCB1",
+            "pads": 2
+          }
+        ],
+        "unconnected": 0
+      },
+      "issues": []
+    },
+    "diff": {
+      "ok": true,
+      "nets": []
+    },
+    "missingPins": [],
+    "pinTwice": {
+      "spec": [],
+      "built": []
+    },
+    "ncViolations": [],
+    "suspicions": []
+  },
+  "lint": {
+    "sheets": [
+      {
+        "sheet": "Schematic1/P1",
+        "file": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\project\\sch\\Schematic1\\P1.esch2",
+        "findings": [],
+        "score": 100,
+        "counts": {
+          "parts": 1,
+          "wires": 0
+        }
+      }
+    ],
+    "findings": [],
+    "errors": 0,
+    "warnings": 0,
+    "score": 100
+  },
+  "drc": {
+    "mode": "routed",
+    "skipped": [],
+    "findings": [],
+    "errors": 0,
+    "warnings": 0,
+    "score": 100,
+    "counts": {
+      "pads": 2,
+      "tracks": 0,
+      "vias": 0,
+      "pours": 0
+    }
+  }
+}
