@@ -1,0 +1,50 @@
+{
+  "note": "立创商城公开商品页抓取缓存",
+  "items": {
+    "C25804": {
+      "ok": true,
+      "fetchedAt": "2026-12-31T07:19:20.061Z",
+      "url": "https://www.lcsc.com/product-detail/C25804.html",
+      "currency": "USD",
+      "lcsc": "C25804",
+      "codeOnPage": "C25804",
+      "productModel": "0603WAF1002T5E",
+      "name": "RES 10kΩ ±1% 100mW 0603",
+      "brand": "UNI-ROYAL",
+      "package": "0603",
+      "stock": 8697200,
+      "minBuy": 100,
+      "isPreSale": false,
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25804",
+      "priceLadders": [
+        {
+          "ladder": 100,
+          "usdPrice": 0.0014,
+          "currencySymbol": "$"
+        },
+        {
+          "ladder": 1000,
+          "usdPrice": 0.0011,
+          "currencySymbol": "$"
+        },
+        {
+          "ladder": 5000,
+          "usdPrice": 0.0009,
+          "currencySymbol": "$"
+        },
+        {
+          "ladder": 10000,
+          "usdPrice": 0.0008,
+          "currencySymbol": "$"
+        }
+      ]
+    },
+    "C9999999": {
+      "ok": false,
+      "notFound": true,
+      "fetchedAt": "2026-12-31T07:19:20.439Z",
+      "url": "https://www.lcsc.com/product-detail/C9999999.html",
+      "error": "立创商城页面主商品编号是 C16190，不是 C9999999（查无此编号）"
+    }
+  }
+}

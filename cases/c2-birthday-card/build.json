@@ -1,0 +1,157 @@
+{
+  "dir": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c2-birthday-card\\out\\project-20261231-151733",
+  "design": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c2-birthday-card\\design.json",
+  "name": "c2-birthday-card",
+  "schematic": {
+    "parts": 2,
+    "blocks": [],
+    "wiring": "ai-authored",
+    "segments": 0,
+    "flags": 0,
+    "ports": 0,
+    "layout": {
+      "strategy": "ai-authored"
+    }
+  },
+  "pcb": {
+    "parts": 2,
+    "mode": "routed",
+    "source": "record-emitter",
+    "layout": "ai-authored",
+    "tracks": 0,
+    "vias": 0,
+    "board": {
+      "width": 1968.504,
+      "height": 2755.906
+    },
+    "rats": 0
+  },
+  "bom": [
+    {
+      "ref": "J1",
+      "device": null,
+      "value": "NC",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "J2",
+      "device": null,
+      "value": "NC",
+      "footprint": "R0603",
+      "lcsc": null
+    }
+  ],
+  "elapsed_ms": 141,
+  "generatedAt": "2026-12-31T07:17:34.374Z",
+  "issues": [],
+  "validate": {
+    "errors": [],
+    "warnings": []
+  },
+  "erc": {
+    "errors": [],
+    "warnings": [],
+    "stats": {
+      "sheets": [
+        {
+          "sheet": "Schematic1/P1",
+          "components": 3,
+          "pins": 4,
+          "nets": 0,
+          "unconnected": 4
+        }
+      ],
+      "pcbs": [
+        {
+          "pcb": "PCB1",
+          "pads": 4,
+          "nets": 0
+        }
+      ]
+    }
+  },
+  "netcheck": {
+    "match": true,
+    "summary": {
+      "schematic": {
+        "pins": 0,
+        "nets": 0,
+        "parts": 2
+      },
+      "pcb": [
+        {
+          "pcb": "PCB1",
+          "pads": 4
+        }
+      ],
+      "unconnected": 0
+    },
+    "issues": []
+  },
+  "audit": {
+    "ok": true,
+    "specAvailable": true,
+    "netcheck": {
+      "match": true,
+      "summary": {
+        "schematic": {
+          "pins": 0,
+          "nets": 0,
+          "parts": 2
+        },
+        "pcb": [
+          {
+            "pcb": "PCB1",
+            "pads": 4
+          }
+        ],
+        "unconnected": 0
+      },
+      "issues": []
+    },
+    "diff": {
+      "ok": true,
+      "nets": []
+    },
+    "missingPins": [],
+    "pinTwice": {
+      "spec": [],
+      "built": []
+    },
+    "ncViolations": [],
+    "suspicions": []
+  },
+  "lint": {
+    "sheets": [
+      {
+        "sheet": "Schematic1/P1",
+        "file": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c2-birthday-card\\out\\project-20261231-151733\\sch\\Schematic1\\P1.esch2",
+        "findings": [],
+        "score": 100,
+        "counts": {
+          "parts": 2,
+          "wires": 0
+        }
+      }
+    ],
+    "findings": [],
+    "errors": 0,
+    "warnings": 0,
+    "score": 100
+  },
+  "drc": {
+    "mode": "routed",
+    "skipped": [],
+    "findings": [],
+    "errors": 0,
+    "warnings": 0,
+    "score": 100,
+    "counts": {
+      "pads": 4,
+      "tracks": 0,
+      "vias": 0,
+      "pours": 0
+    }
+  }
+}

@@ -9,36 +9,86 @@
 
 零基础的人很难做出一块自己的板子：不会画电路、不知道工艺和尺寸能不能造、不知道零件买不买得到、不知道要花多少钱。许愿板把这条链路补齐：
 
-1. **许愿引擎**：一句中文许愿 → 结构化规格 → 适合丝印的图案 → 真实工程（原理图 + PCB + 彩色丝印）→ 制造文件。
-2. **可采购性 / 成本内核**：下单前的最后一道关——工艺规则自检（违规必须报错并给出官方出处）、器件可采购性、整板成本估算。
+1. **许愿引擎**：一句中文许愿 → 结构化规格（`spec.json`）→ 真实工程（原理图 + PCB + 彩色丝印）→ 制造文件（Gerber + 彩色丝印 FCTS/FCBS）
+2. **可采购性 / 成本内核**：下单前的最后一道关——工艺规则自检（违规必须报错并给出官方出处）、器件可采购性、整板成本估算
+
+## 快速开始
+
+需要：Node 18+、嘉立创 EDA 专业版（`lceda-pro` 在 PATH）、Python（构建器用）。
+
+```powershell
+# 1) 许愿 → 规格（调模型；--model 可选 deepseek / qwen / glm / minimax，见 agent/models.json）
+node bin/wish.js spec --case cases/c2-birthday-card --model glm
+
+# 2) 规格级工艺自检（违规会列出规则编号 + 官方出处 + 修改建议）
+node bin/wish.js dfm --case cases/c2-birthday-card
+
+# 3) 规格 → 嘉立创 EDA 工程（调用 vendor/easyeda-eprj3-skill，固定版本 v2.2.13）
+node bin/wish.js build --case cases/c2-birthday-card
+
+# 4) 在嘉立创 EDA 客户端里放置图案/文字、实测几何、导出带彩色丝印制造文件的 Gerber
+node bin/wish.js fabricate --case cases/c2-birthday-card
+
+# 5) 产物级校验（压缩包内容 + Gerber 格式 + 实测几何规则）
+node bin/wish.js verify --case cases/c2-birthday-card
+
+# 6) 成本与可采购性报告
+node bin/wish.js cost --case cases/c2-birthday-card
+
+# 或者一条龙（C1 为人工规格，可 --reuse-spec 跳过模型）
+node bin/wish.js all --case cases/c1-minimal --reuse-spec
+```
+
+多模型横评：`node bench/run-bench.js`（详见 [bench/README.md](bench/README.md)）。
+
+## 现在能跑到什么程度（2026-12-31 实测）
+
+| 能力 | 状态 | 证据 |
+| --- | --- | --- |
+| 一句话 → 结构化规格（含「信息不足就追问」） | ✅ | C5 模糊许愿 → 5 条 openQuestions + 默认假设；C2 → 2 条 |
+| 规格 → 真实工程（原理图 + PCB + 板框） | ✅ | C1、C2：lint 100 / drc 100 / netcheck OK |
+| 客户端内放置彩色丝印图案 + 文字（字高自动校准） | ✅ | C2：1 图 + 1 文字「生日快乐」+ 2 焊盘 |
+| 导出含彩色丝印制造文件的 Gerber | ✅ | C1 1,619,896 B、C2 1,646,672 B，均含 FCTS/FCBS/FCBM/FCBO |
+| 工艺规则自检（39 条，30 blocker / 9 warning，每条带官方出处） | ✅ | C3 埋雷被拦下 2 条 blocker；C1/C2 verify 各 10 条通过 |
+| 可采购性（立创商城公开商品页） | ✅ | C4：C25804 可采购（库存 8,697,200，阶梯价 0.0014 USD），C9999999 查无此编号 |
+| 成本报告 | ⚠️ 部分 | 器件 USD 阶梯价 + SMT 官方示例模型；PCB 报价缺数据源 → 留空不估算 |
+| 多模型实测 | ⚠️ 1/4 | 智谱 `z-ai/glm-5.3:free` 两样例通过；其余三家余额/密钥不可用 |
 
 ## 与现有工具的差异
 
-图片转板类开源项目（gerbolyze、kicad-img2silk、kicad_art_generator、svg2mod、Nasti-PCB-Designer 等）解决"图案 → 丝印"这一步。许愿板解决的是"一个人的一句话 → 一块能下单的板子"，并把工程语义（网表、器件、供电）与可制造性、成本校验做成闭环。
+图片转板类开源项目（gerbolyze、kicad-img2silk、kicad_art_generator、svg2mod、Nasti-PCB-Designer 等）解决「图案 → 丝印」这一步。许愿板解决的是「一个人的一句话 → 一块能下单的板子」，并把工艺约束、可采购性、成本校验做成闭环。
 
 ## 目录结构
 
 ```
-docs/            立项书、目标验收表
-rules/           工艺规则常量表（规则编号 + 官方出处）
-cases/           测试案例（含故意违规的埋雷样例）
-bin/ src/        命令行与核心模块
-out/             运行产物（不入库）
+bin/wish.js       单入口命令行（spec / dfm / build / fabricate / verify / cost / all）
+lib/              核心模块：llm / spec / dfm / client / cost / lcsc / zip / util
+agent/            system-prompt.md、repair-prompt.md、models.json（4 家厂商）
+client/           fabricate.js：在嘉立创 EDA 客户端内执行的放置 / 实测 / 导出脚本
+rules/            工艺规则常量表（39 条，规则编号 + 官方出处）
+cases/            测试案例 C1–C5（含故意违规的埋雷样例）
+bench/            多模型横向评测（samples / runs / results）
+vendor/           官方工程构建器 easyeda-eprj3-skill（git submodule，固定 commit 594be6e）
+docs/             立项书、目标验收表、踩坑记录
+out/              运行产物（不入库）
 ```
-
-## 当前状态
-
-- 2026-12-31：完成立项报名，仓库建立，文档就位。
-- 代码、规则常量表与测试案例开发中，里程碑见 `docs/立项书.md`。
 
 ## 文档
 
 - [立项书](docs/立项书.md)
 - [目标验收表](docs/目标验收表.md)
+- [踩坑记录](docs/踩坑记录.md)
+- [测试案例说明](cases/README.md)
+- [多模型评测](bench/README.md)
 
 ## 已知限制
 
-见 `docs/立项书.md` 第 7 节。原则：**不能确认的事一律显式提示，不给"假成功"。**
+- 不做布线 / 供电设计：规格只放贴片焊盘与彩色丝印，引脚默认 NC；需要电气功能的许愿会被要求改方案或走人工。
+- 「使用嘉立创彩色丝印工艺」开关没有可调 API（CS-01），需在编辑器内人工确认。
+- PCB 报价缺官方数据源（缺 `data/jlc-pcb-quote.json` 与 `JLC_OPEN_API_TOKEN`），人民币合计一律留空。
+- 立创商城数据来自公开商品页只读解析，字段缺失时留 null，不估算。
+
+原则：**不能确认的事一律显式提示，不给「假成功」。**
 
 ## 许可证
 

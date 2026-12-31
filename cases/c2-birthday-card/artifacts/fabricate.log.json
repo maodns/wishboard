@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "log": {
+    "cli": "lceda-pro",
+    "mode": "offline",
+    "projectPath": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c2-birthday-card\\out\\project-20261231-151733\\c2-birthday-card.eprj3",
+    "stageRoot": "C:\\Users\\fatcat\\AppData\\Local\\Temp\\wishboard\\artifacts-48496",
+    "staged": [
+      "C:/Users/fatcat/AppData/Local/Temp/wishboard/artifacts-48496/art/badge.png"
+    ],
+    "outName": "c2-birthday-card_Gerber.zip",
+    "sessionId": "7801524b-ca86-4314-8063-c17cc0a0716e",
+    "modeSwitch": {
+      "sessionId": "7801524b-ca86-4314-8063-c17cc0a0716e",
+      "requested": "OFFLINE",
+      "previous": "ONLINE",
+      "mode": "OFFLINE",
+      "changed": true,
+      "reloaded": true
+    },
+    "copied": [
+      "c2-birthday-card_Gerber.zip"
+    ]
+  },
+  "error": null
+}

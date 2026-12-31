@@ -1,0 +1,14 @@
+{
+  "vendor": "minimax",
+  "vendorName": "MiniMax",
+  "model": "minimax/minimax-m2.5",
+  "sample": "c5-vague-wish",
+  "ok": false,
+  "ms": 1178,
+  "attempts": null,
+  "schemaErrors": null,
+  "blockers": null,
+  "manual": null,
+  "error": "LlmError: 模型接口返回 HTTP 402\n    at chatOnce (E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\lib\\llm.js:60:11)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Object.chat (E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\lib\\llm.js:92:14)\n    at async callModel (E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\bin\\wish.js:132:12)\n    at async runSpec (E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\bin\\wish.js:172:17",
+  "at": "2026-12-31T07:21:24.260Z"
+}

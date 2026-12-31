@@ -1,0 +1,63 @@
+{
+  "name": "c2-birthday-card",
+  "sheet": "Schematic1",
+  "board": {
+    "width": 1968.504,
+    "height": 2755.906,
+    "layers": 2
+  },
+  "parts": [
+    {
+      "id": "J1",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "NC",
+        "2": "NC"
+      },
+      "value": "NC"
+    },
+    {
+      "id": "J2",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "NC",
+        "2": "NC"
+      },
+      "value": "NC"
+    }
+  ],
+  "sch": {
+    "place": {
+      "J1": [
+        100,
+        100,
+        0
+      ],
+      "J2": [
+        400,
+        100,
+        0
+      ]
+    },
+    "wires": []
+  },
+  "pcb": {
+    "mode": "routed",
+    "place": {
+      "J1": [
+        157.48,
+        2598.425,
+        0
+      ],
+      "J2": [
+        275.591,
+        2598.425,
+        0
+      ]
+    },
+    "tracks": [],
+    "vias": []
+  }
+}

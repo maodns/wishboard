@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "log": {
+    "cli": "lceda-pro",
+    "mode": "offline",
+    "projectPath": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\out\\project-20261231-151328\\c1-minimal.eprj3",
+    "stageRoot": "C:\\Users\\fatcat\\AppData\\Local\\Temp\\wishboard\\artifacts-13716",
+    "staged": [
+      "C:/Users/fatcat/AppData/Local/Temp/wishboard/artifacts-13716/art/badge.png"
+    ],
+    "outName": "c1-minimal_Gerber.zip",
+    "sessionId": "cd4e9c22-cc38-482c-8da9-997794de4f22",
+    "modeSwitch": {
+      "sessionId": "cd4e9c22-cc38-482c-8da9-997794de4f22",
+      "requested": "OFFLINE",
+      "previous": "ONLINE",
+      "mode": "OFFLINE",
+      "changed": true,
+      "reloaded": true
+    },
+    "copied": [
+      "c1-minimal_Gerber.zip"
+    ]
+  },
+  "error": null
+}

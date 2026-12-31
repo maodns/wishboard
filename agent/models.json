@@ -1,0 +1,48 @@
+{
+  "note": "同一套调用代码（lib/llm.js，OpenAI 兼容）对接多家厂商；换厂商只改这里的 baseUrl / model / apiKeyEnv。",
+  "gateway": "默认统一走 OpenRouter 网关（DeepSeek / 通义千问 / GLM / MiniMax 的官方模型均由其转发）。若要直连厂商自有接口，把 baseUrl 改成厂商地址、apiKeyEnv 改成对应密钥即可，代码不变。",
+  "directApiKeyEnv": {
+    "deepseek": "DEEPSEEK_API_KEY",
+    "qwen": "DASHSCOPE_API_KEY",
+    "glm": "ZHIPU_API_KEY",
+    "minimax": "MINIMAX_API_KEY"
+  },
+  "vendors": {
+    "deepseek": {
+      "vendor": "DeepSeek",
+      "model": "deepseek/deepseek-v3.2",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "directBaseUrl": "https://api.deepseek.com/v1",
+      "directModel": "deepseek-chat",
+      "availability": "需 OpenRouter 余额或 DEEPSEEK_API_KEY（本机 2026-12-31 实测：OpenRouter 402 余额不足）"
+    },
+    "qwen": {
+      "vendor": "阿里云（通义千问）",
+      "model": "qwen/qwen3.7-plus",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "directBaseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "directModel": "qwen-plus",
+      "availability": "需 OpenRouter 余额或 DASHSCOPE_API_KEY（本机 2026-12-31 实测：OpenRouter 402 余额不足）"
+    },
+    "glm": {
+      "vendor": "智谱（GLM）",
+      "model": "z-ai/glm-5.3:free",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "directBaseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "directModel": "glm-4-plus",
+      "availability": "OpenRouter 免费档可用（本机 2026-12-31 实测 200）"
+    },
+    "minimax": {
+      "vendor": "MiniMax",
+      "model": "minimax/minimax-m2.5",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "directBaseUrl": "https://api.minimaxi.com/v1/text/chatcompletion_v2",
+      "directModel": "MiniMax-M1",
+      "availability": "本机 2026-12-31 实测：OpenRouter 402 余额不足；直连 MINIMAX_API_KEY 余额不足（1008）"
+    }
+  }
+}

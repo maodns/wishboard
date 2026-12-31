@@ -1,0 +1,198 @@
+{
+  "generatedAt": "2026-12-31T07:19:29.063Z",
+  "currency": "CNY（PCB / SMT） + USD（器件）",
+  "boards": 5,
+  "pcb": {
+    "available": false,
+    "items": [
+      {
+        "name": "板材与工艺（FR-4 / 2 层 / green 阻焊 / 沉金 / 嘉立创EDA彩色丝印）",
+        "amount": null,
+        "source": null
+      },
+      {
+        "name": "板框 30×30mm（单片 9 cm²）× 5 片",
+        "amount": null,
+        "source": null
+      }
+    ],
+    "subtotal": null,
+    "reason": "未接入报价数据源（缺 data/jlc-pcb-quote.json 与 JLC_OPEN_API_TOKEN）；以下单系统实时报价为准。",
+    "dataSource": null
+  },
+  "components": {
+    "currency": "USD",
+    "items": [
+      {
+        "ref": "R1",
+        "value": "10k",
+        "footprint": "R0603",
+        "lcsc": "C25804",
+        "provider": "lcsc-product-page",
+        "status": "available",
+        "conclusion": "可采购",
+        "reason": "库存 8697200（起订 100 起）",
+        "productModel": "0603WAF1002T5E",
+        "name": "RES 10kΩ ±1% 100mW 0603",
+        "brand": "UNI-ROYAL",
+        "package": "0603",
+        "stock": 8697200,
+        "minBuy": 100,
+        "isPreSale": false,
+        "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25804",
+        "currency": "USD",
+        "priceLadders": [
+          {
+            "ladder": 100,
+            "usdPrice": 0.0014,
+            "currencySymbol": "$"
+          },
+          {
+            "ladder": 1000,
+            "usdPrice": 0.0011,
+            "currencySymbol": "$"
+          },
+          {
+            "ladder": 5000,
+            "usdPrice": 0.0009,
+            "currencySymbol": "$"
+          },
+          {
+            "ladder": 10000,
+            "usdPrice": 0.0008,
+            "currencySymbol": "$"
+          }
+        ],
+        "source": {
+          "title": "立创商城商品页",
+          "url": "https://www.lcsc.com/product-detail/C25804.html",
+          "fetchedAt": "2026-12-31T07:19:20.061Z",
+          "fromCache": true
+        },
+        "needQty": 100,
+        "unitUsd": 0.0014,
+        "lineUsd": 0.14,
+        "ladderApplied": 100
+      },
+      {
+        "ref": "U1",
+        "value": "X",
+        "footprint": "SOT-23",
+        "lcsc": "C9999999",
+        "provider": "lcsc-product-page",
+        "status": "not_found",
+        "conclusion": "查无此编号",
+        "reason": "立创商城页面主商品编号是 C16190，不是 C9999999（查无此编号）",
+        "productModel": null,
+        "name": null,
+        "brand": null,
+        "package": null,
+        "stock": null,
+        "minBuy": null,
+        "isPreSale": false,
+        "datasheet": null,
+        "currency": null,
+        "priceLadders": [],
+        "source": {
+          "title": "立创商城商品页",
+          "url": "https://www.lcsc.com/product-detail/C9999999.html",
+          "fetchedAt": "2026-12-31T07:19:20.439Z",
+          "fromCache": true
+        },
+        "needQty": 5,
+        "unitUsd": null,
+        "lineUsd": null,
+        "ladderApplied": null
+      },
+      {
+        "ref": "D1",
+        "lcsc": null,
+        "status": "unknown",
+        "conclusion": "无法核实",
+        "reason": "规格里没有立创商城编号（lcsc），无法核对可采购性"
+      }
+    ],
+    "subtotal": null,
+    "reason": "部分器件缺少立创商城数据（编号缺失或抓取失败），合计不可计算",
+    "priceNote": "lcsc.com 国际站标价币种为 USD；如需人民币价以下单时立创商城结算页为准。"
+  },
+  "smt": {
+    "enabled": true,
+    "items": [
+      {
+        "name": "工程费 150 元/面 × 1 面",
+        "amount": 150
+      },
+      {
+        "name": "钢网 50 元/面 × 1 面",
+        "amount": 50
+      },
+      {
+        "name": "上料费 8 元/种 × 3 种",
+        "amount": 24
+      },
+      {
+        "name": "X-Ray 3 元/片/面 × 5 片 × 1 面",
+        "amount": 15
+      },
+      {
+        "name": "焊点费（缺少实测焊盘数）",
+        "amount": null
+      }
+    ],
+    "subtotal": null,
+    "model": {
+      "engineeringFeePerSide": 150,
+      "stencilPerSide": 50,
+      "solderJointPerPoint": 0.01,
+      "feederFeePerPartType": 8,
+      "xrayPerBoardPerSide": 3,
+      "source": {
+        "title": "嘉立创 SMT 计价说明（文档示例值）",
+        "urls": [
+          "https://www.jlc.com/portal/server_guide_4018.html",
+          "https://www.jlc.com/portal/server_guide_4104.html"
+        ]
+      },
+      "note": "以上为官方文档中的示例值，实际以下单系统报价为准。"
+    }
+  },
+  "coupon": {
+    "used": true,
+    "title": "嘉立创免费打样券",
+    "rule": "每月 2 张，每次 5 片，30 天有效",
+    "source": "https://wiki.lceda.cn/zh-hans/course-projects/microcontroller/ch32-multimeter/free-pcb.html",
+    "caveat": "彩色丝印 / 沉金等特殊工艺是否在免费打样范围内，需在下单时确认。"
+  },
+  "totalCny": null,
+  "totalCnyReason": "PCB 报价缺数据源（缺 data/jlc-pcb-quote.json 与 JLC_OPEN_API_TOKEN），人民币合计不可计算",
+  "componentsSubtotalUsd": null,
+  "dataSources": [
+    {
+      "name": "lcsc-snapshot",
+      "available": false
+    },
+    {
+      "name": "lcsc-product-page",
+      "available": true,
+      "url": "https://www.lcsc.com/",
+      "note": "公开商品页只读抓取，缓存 data/lcsc-cache.json"
+    },
+    {
+      "name": "lcsc-openapi",
+      "available": false,
+      "url": "https://www.lcsc.com/docs/openapi/index.html"
+    },
+    {
+      "name": "szlcsc-mcp",
+      "available": false,
+      "url": "https://www.szlcsc.com/news/16982.html"
+    },
+    {
+      "name": "jlc-open-api",
+      "available": false,
+      "url": "https://open.jlc.com/index"
+    }
+  ],
+  "disclaimer": "本报告只汇总可核实的成本结构与数据来源；拿不到数据的项一律留空并说明原因，不做估算。"
+}

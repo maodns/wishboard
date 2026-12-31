@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "wishboard/spec@1",
+  "wish": "做一个 30 乘 30 毫米的小夜灯，5 片打样并做 SMT，用料：一个 10k 电阻、一个不存在的编号器件、一个没填编号的 LED。",
+  "summary": "可采购性样例：三种器件状态（可采购 / 查无此编号 / 未填编号）。",
+  "openQuestions": [],
+  "board": { "widthMm": 30, "heightMm": 30, "thicknessMm": 1.6, "layers": 2, "material": "FR-4", "solderMask": "green", "surfaceFinish": "沉金", "silkscreenProcess": "嘉立创EDA彩色丝印" },
+  "art": [],
+  "texts": [],
+  "components": [
+    { "ref": "R1", "symbol": "RES", "footprint": "R0603", "value": "10k", "lcsc": "C25804", "pins": { "1": "NC", "2": "NC" }, "xMm": 10, "yMm": 10, "rotationDeg": 0 },
+    { "ref": "U1", "symbol": "IC", "footprint": "SOT-23", "value": "X", "lcsc": "C9999999", "pins": { "1": "NC" }, "xMm": 20, "yMm": 10, "rotationDeg": 0 },
+    { "ref": "D1", "symbol": "LED", "footprint": "LED0603", "value": "red", "lcsc": null, "pins": { "1": "NC", "2": "NC" }, "xMm": 10, "yMm": 20, "rotationDeg": 0 }
+  ],
+  "assembly": { "smt": true, "panel": { "enabled": false, "vcut": false, "railWidthMm": 0, "count": 1 } },
+  "order": { "quantity": 5, "useFreeSampleCoupon": true },
+  "notes": ["可采购性样例"]
+}

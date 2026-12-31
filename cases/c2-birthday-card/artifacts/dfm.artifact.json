@@ -1,0 +1,284 @@
+{
+  "findings": [
+    {
+      "ruleId": "CS-04",
+      "origin": "official",
+      "severity": "blocker",
+      "status": "pass",
+      "title": "导出制造文件必须勾选生成彩色丝印制造文件",
+      "requirement": "导出 PCB 制板文件(Gerber) 时必须勾选“生成彩色丝印制造文件(嘉立创专用)”。导出后压缩包内应包含 Fabrication_ColorfulTopSilkscreen.FCTS 与 Fabrication_ColorfulBottomSilkscreen.FCBS。",
+      "message": "压缩包内含彩色丝印制造文件：FCTS / FCBS",
+      "source": {
+        "title": "绘制彩色丝印 | 嘉立创EDA专业版用户指南",
+        "url": "https://prodocs.lceda.cn/cn/pcb/other-draw-colorful-silkscreen/index.html"
+      },
+      "fix": "导出时勾选「生成彩色丝印制造文件（嘉立创专用）」",
+      "evidence": {
+        "zip": "c2-birthday-card_Gerber.zip",
+        "entries": 15
+      }
+    },
+    {
+      "ruleId": "PCB-04",
+      "origin": "official",
+      "severity": "blocker",
+      "status": "pass",
+      "title": "Gerber 格式",
+      "requirement": "只接受 RS-274-X 格式，不支持 Gerber X2 Files 及 RS-274-D 格式。",
+      "message": "已检查 9 个 Gerber 层文件：均为 RS-274-X，无 X2 属性",
+      "source": {
+        "title": "PCB下单前技术员必看",
+        "url": "https://www.jlc.com/portal/server_guide_112.html"
+      },
+      "details": [],
+      "fix": "导出时选择 RS-274-X 格式",
+      "evidence": {
+        "files": [
+          "Gerber_TopLayer.GTL",
+          "Gerber_BottomLayer.GBL",
+          "Gerber_TopSilkscreenLayer.GTO",
+          "Gerber_BottomSilkscreenLayer.GBO",
+          "Gerber_TopSolderMaskLayer.GTS",
+          "Gerber_BottomSolderMaskLayer.GBS",
+          "Gerber_TopPasteMaskLayer.GTP",
+          "Gerber_BoardOutlineLayer.GKO",
+          "Gerber_DrillDrawingLayer.GDD"
+        ]
+      }
+    },
+    {
+      "ruleId": "CS-03",
+      "origin": "official",
+      "severity": "blocker",
+      "status": "pass",
+      "title": "导入图片必须勾选“放置原图”",
+      "requirement": "导入图片时必须勾选“放置原图 / 适用于嘉立创彩色丝印生产”，图片才会按彩色丝印工艺处理；默认落在顶层丝印层，也可切换到文档层或底层丝印层。",
+      "message": "已放置 1 个二进制内嵌对象（create 返回类型 Object / findPrimitives 类型 Image + 原始文件名），等价于「放置原图」",
+      "source": {
+        "title": "绘制彩色丝印 | 嘉立创EDA专业版用户指南",
+        "url": "https://prodocs.lceda.cn/cn/pcb/other-draw-colorful-silkscreen/index.html"
+      },
+      "details": [],
+      "evidence": {
+        "art": [
+          {
+            "id": "badge",
+            "primitiveType": "Object",
+            "findType": "Image",
+            "fileName": "badge.png",
+            "layerId": 3
+          }
+        ]
+      }
+    },
+    {
+      "ruleId": "SILK-01",
+      "origin": "official",
+      "severity": "blocker",
+      "status": "pass",
+      "title": "字符高度与粗细",
+      "requirement": "常规字体：字符高度 ≥1mm，字符粗细 ≥0.15mm（低于此值可能印不出来）；特殊字体、中文、掏空字符视情况需更高。选择高精字符时支持最小字符线宽 0.1mm、最小字符高度 0.8mm。镂空字体：字符线宽 ≥0.2mm，字符高度 ≥1.5mm。",
+      "message": "实测 1 条文字：字高与线宽均达标",
+      "source": {
+        "title": "嘉立创PCB工艺加工能力范围说明",
+        "url": "https://member.jlc.com/portal/vtechnology.html"
+      },
+      "details": [],
+      "fix": "调大 fontSize / lineWidth"
+    },
+    {
+      "ruleId": "SILK-02",
+      "origin": "official",
+      "severity": "blocker",
+      "status": "pass",
+      "title": "字符到露铜焊盘间隙",
+      "requirement": "字符到露铜焊盘间隙 ≥0.15mm，字符间隙 >0.15mm；少于该距离的会掏空字符以避免字符上焊盘。字符不允许上焊盘。",
+      "message": "实测字符到焊盘最小间隙 16.196mm（要求 ≥0.15mm）",
+      "source": {
+        "title": "嘉立创PCB工艺加工能力范围说明",
+        "url": "https://member.jlc.com/portal/vtechnology.html"
+      },
+      "details": [],
+      "fix": "把文字挪离焊盘，或把器件挪到另一侧"
+    },
+    {
+      "ruleId": "OUT-01",
+      "origin": "official",
+      "severity": "blocker",
+      "status": "pass",
+      "title": "锣边处走线与焊盘到板边距离",
+      "requirement": "锣边处走线和焊盘距板边距离 ≥0.2mm；走线和焊盘距锣槽距离 ≥0.2mm。",
+      "message": "实测焊盘到板边最小 2.97mm（要求 ≥0.2mm）",
+      "source": {
+        "title": "嘉立创PCB工艺加工能力范围说明",
+        "url": "https://member.jlc.com/portal/vtechnology.html"
+      },
+      "details": [],
+      "fix": "把器件往板内挪"
+    },
+    {
+      "ruleId": "MSK-02",
+      "origin": "official",
+      "severity": "blocker",
+      "status": "pass",
+      "title": "最小阻焊桥（1oz）",
+      "requirement": "成品铜厚 1oz 时：焊盘间距 ≥0.10mm（适合绿、红、黄、蓝、紫色油墨）；焊盘间距 ≥0.13mm（适合黑、白色油墨）。彩色丝印下单要求阻焊为白色，须按 0.13mm 判定。",
+      "message": "实测焊盘最小间距 0.687mm（白色油墨要求 ≥0.13mm）",
+      "source": {
+        "title": "嘉立创PCB工艺加工能力范围说明",
+        "url": "https://member.jlc.com/portal/vtechnology.html"
+      },
+      "details": [],
+      "fix": "换封装或拉开器件间距"
+    },
+    {
+      "ruleId": null,
+      "origin": "engineering",
+      "severity": "blocker",
+      "status": "pass",
+      "title": "图案不得压焊盘（工程经验）",
+      "requirement": "",
+      "message": "实测 1 张图案：均未压到同侧焊盘",
+      "source": null,
+      "details": [],
+      "fix": "缩小图案、挪动图案或挪动器件"
+    },
+    {
+      "ruleId": null,
+      "origin": "engineering",
+      "severity": "blocker",
+      "status": "pass",
+      "title": "图案必须完全落在板框内（工程经验）",
+      "requirement": "",
+      "message": "实测 1 张图案：均完全在板框内且距板边 ≥1mm",
+      "source": null,
+      "details": [],
+      "fix": "缩小图案或把图案往板内平移"
+    },
+    {
+      "ruleId": null,
+      "origin": "engineering",
+      "severity": "blocker",
+      "status": "pass",
+      "title": "文字必须完全落在板框内（工程经验）",
+      "requirement": "",
+      "message": "实测 1 条文字：均在板框内",
+      "source": null,
+      "details": [],
+      "fix": "缩小字号、换对齐方式或挪动文字"
+    },
+    {
+      "ruleId": "TRK-01",
+      "origin": "official",
+      "severity": "blocker",
+      "status": "na",
+      "title": "最小线宽/线距（1oz）",
+      "requirement": "成品铜厚 1oz 时：单双面板最小线宽/线距 0.10/0.10mm；多层板 0.09/0.09mm。线宽公差 ±20%。",
+      "message": "实测没有走线，规则不适用",
+      "source": {
+        "title": "嘉立创PCB工艺加工能力范围说明",
+        "url": "https://member.jlc.com/portal/vtechnology.html"
+      }
+    },
+    {
+      "ruleId": "TRK-02",
+      "origin": "official",
+      "severity": "blocker",
+      "status": "na",
+      "title": "焊盘边到线边间距（1oz）",
+      "requirement": "焊盘边到线边间距 ≥0.1mm（尽量大于此参数）；BGA 焊盘到线最小 0.09mm。",
+      "message": "实测没有走线，规则不适用",
+      "source": {
+        "title": "嘉立创PCB工艺加工能力范围说明",
+        "url": "https://member.jlc.com/portal/vtechnology.html"
+      }
+    },
+    {
+      "ruleId": "TRK-03",
+      "origin": "official",
+      "severity": "warning",
+      "status": "na",
+      "title": "网格铜面线宽与间距",
+      "requirement": "铺铜尽量铺成实心铜皮；一定要网格铜面的，网格线宽/间距应在 0.25mm 以上，同网络两条线夹角间距应在 0.25mm 以上。",
+      "message": "实测没有走线，规则不适用",
+      "source": {
+        "title": "PCB下单前技术员必看",
+        "url": "https://www.jlc.com/portal/server_guide_112.html"
+      }
+    },
+    {
+      "ruleId": "VIA-01",
+      "origin": "official",
+      "severity": "blocker",
+      "status": "na",
+      "title": "最小过孔尺寸",
+      "requirement": "双面板与多层板最小过孔 0.15mm(内径)/0.25mm(外径)；外径必须比内径大 0.1mm，推荐大 0.15mm 以上；最小孔推荐 0.2mm 以上。",
+      "message": "实测没有过孔，规则不适用",
+      "source": {
+        "title": "嘉立创PCB工艺加工能力范围说明",
+        "url": "https://member.jlc.com/portal/vtechnology.html"
+      }
+    },
+    {
+      "ruleId": "VIA-02",
+      "origin": "official",
+      "severity": "blocker",
+      "status": "na",
+      "title": "孔边到孔边最小间隙",
+      "requirement": "过孔孔边到孔边最小间隙 0.2mm；插件孔孔边到孔边最小间隙 0.45mm。",
+      "message": "实测没有过孔，规则不适用",
+      "source": {
+        "title": "嘉立创PCB工艺加工能力范围说明",
+        "url": "https://member.jlc.com/portal/vtechnology.html"
+      }
+    },
+    {
+      "ruleId": "VIA-03",
+      "origin": "official",
+      "severity": "warning",
+      "status": "na",
+      "title": "插件孔焊环",
+      "requirement": "有铜插件孔焊环：双面板 ≥0.25mm（建议值），极限 0.18mm；多层板 ≥0.20mm（建议值），极限 0.15mm。无铜插件孔焊环 ≥0.45mm（建议值），因干膜封孔会掏空 0.2mm 的焊盘或铜面。",
+      "message": "实测没有过孔，规则不适用",
+      "source": {
+        "title": "嘉立创PCB工艺加工能力范围说明",
+        "url": "https://member.jlc.com/portal/vtechnology.html"
+      }
+    },
+    {
+      "ruleId": "SLOT-01",
+      "origin": "official",
+      "severity": "blocker",
+      "status": "na",
+      "title": "槽孔最小尺寸",
+      "requirement": "有铜槽孔最小槽宽 0.5mm（双面板）/0.35mm（多层板），最小槽长 1.0mm（双面板）/0.70mm（多层板）；无铜槽孔最小槽宽 1.0mm。槽长宜 ≥2 倍槽宽，低于此值可能钻歪或槽变形。",
+      "message": "实测没有槽孔，规则不适用",
+      "source": {
+        "title": "嘉立创PCB工艺加工能力范围说明",
+        "url": "https://member.jlc.com/portal/vtechnology.html"
+      }
+    },
+    {
+      "ruleId": "SLOT-02",
+      "origin": "official",
+      "severity": "blocker",
+      "status": "na",
+      "title": "槽孔与外形必须在同一层且唯一",
+      "requirement": "需要锣出的槽孔与 V 割标示要放在板子唯一外形层且能有效输出 Gerber；槽孔外形不要重叠交叉设计；外形层不能放在线路、阻焊、字符等不相关层。",
+      "message": "实测没有槽孔，规则不适用",
+      "source": {
+        "title": "PCB下单前技术员必看",
+        "url": "https://www.jlc.com/portal/server_guide_112.html"
+      }
+    }
+  ],
+  "summary": {
+    "total": 18,
+    "ok": true,
+    "blockers": 0,
+    "failedWarnings": 0,
+    "manual": 0,
+    "na": 8,
+    "passed": 10
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "wishboard/spec@1",
+  "wish": "做一块 20 乘 20 毫米的牌子，正面印这张 40 毫米的图，图下面写一行 1 毫米高的小字，左上角放一个贴着板边的 0603 电阻。",
+  "summary": "故意违规样例：图案超出板框、文字过小、器件贴边。",
+  "openQuestions": [],
+  "board": { "widthMm": 20, "heightMm": 20, "thicknessMm": 1.6, "layers": 2, "material": "FR-4", "solderMask": "white", "surfaceFinish": "沉金", "silkscreenProcess": "嘉立创EDA彩色丝印" },
+  "art": [ { "id": "badge", "file": "art/badge.png", "layer": "top_silkscreen", "xMm": 0.2, "yMm": 0.2, "widthMm": 40, "heightMm": 40 } ],
+  "texts": [ { "id": "t1", "content": "生日快乐", "layer": "top_silkscreen", "xMm": 2, "yMm": 15, "heightMm": 1.0, "strokeMm": 0.05, "mirror": false, "align": "center" } ],
+  "components": [ { "ref": "R1", "symbol": "RES", "footprint": "R0603", "value": "10k", "lcsc": "C25804", "pins": { "1": "NC", "2": "NC" }, "xMm": 1, "yMm": 1, "rotationDeg": 0 } ],
+  "assembly": { "smt": false, "panel": { "enabled": false, "vcut": false, "railWidthMm": 0, "count": 1 } },
+  "order": { "quantity": 5, "useFreeSampleCoupon": true },
+  "notes": ["故意违规样例"]
+}
+

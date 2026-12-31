@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-31T07:17:25.476Z",
+  "vendorKey": "glm",
+  "vendor": "智谱（GLM）",
+  "model": "z-ai/glm-5.3:free",
+  "promptSha256": "239a561648dd019e3297bdb383368fc333d2ca45ea47075ec54c7c9718c3bc06",
+  "artAssets": [
+    {
+      "file": "art/badge.png",
+      "bytes": 1199317,
+      "format": "png",
+      "widthPx": 1024,
+      "heightPx": 1024
+    }
+  ],
+  "maxRepair": 2,
+  "attempts": [
+    {
+      "round": 0,
+      "kind": "initial",
+      "model": "z-ai/glm-5.3:free",
+      "finishReason": "stop",
+      "usage": {
+        "prompt_tokens": 2973,
+        "completion_tokens": 3859,
+        "total_tokens": 6832,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3072,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "contentBytes": 2504,
+      "jsonParsed": true,
+      "schemaErrors": 0,
+      "dfmBlockers": 0,
+      "dfmManual": 13
+    }
+  ],
+  "finalOk": true
+}

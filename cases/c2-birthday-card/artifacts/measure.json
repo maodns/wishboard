@@ -1,0 +1,135 @@
+{
+  "steps": [
+    "opened-pcb",
+    "read-outline",
+    "placed-art",
+    "placed-texts",
+    "measured",
+    "exported-gerber",
+    "saved-file",
+    "saved-document"
+  ],
+  "warnings": [],
+  "readyState": "ready",
+  "pcb": {
+    "uuid": "aa048d14fc8ce32e",
+    "name": "PCB1"
+  },
+  "board": {
+    "minX": -5,
+    "minY": -5,
+    "maxX": 1973.504,
+    "maxY": 2760.906
+  },
+  "art": [
+    {
+      "id": "badge",
+      "primitiveId": "2b8049135c7c0950",
+      "primitiveType": "Object",
+      "layerId": 3,
+      "fileName": "badge.png",
+      "bytes": 1199317,
+      "requested": {
+        "xMil": 196.85,
+        "yMil": 196.85,
+        "widthMil": 1574.803,
+        "heightMil": 1574.803
+      },
+      "bbox": {
+        "minX": 196.85,
+        "minY": 196.85000000000002,
+        "maxX": 1771.653,
+        "maxY": 1771.653
+      },
+      "findType": "Image"
+    }
+  ],
+  "texts": [
+    {
+      "id": "t1",
+      "primitiveId": "358aa0b91da18759",
+      "primitiveType": "String",
+      "text": "生日快乐",
+      "layerId": 3,
+      "mirror": false,
+      "fontSize": 157.48,
+      "lineWidth": 11.811,
+      "requested": {
+        "xMil": 669.291,
+        "yMil": 1889.764,
+        "heightMil": 157.48
+      },
+      "bbox": {
+        "minX": 669.291,
+        "minY": 1889.7640000000001,
+        "maxX": 1299.2110000000002,
+        "maxY": 2047.2440000000001
+      },
+      "findType": "String"
+    }
+  ],
+  "pads": [
+    {
+      "primitiveId": "99c94bf49b704725e7",
+      "type": "ComponentPad",
+      "layerId": 1,
+      "bbox": {
+        "left": 171.2645,
+        "right": 203.01549999999997,
+        "top": 2615.4330000000004,
+        "bottom": 2581.4170000000004
+      }
+    },
+    {
+      "primitiveId": "99c94bf49b704725e8",
+      "type": "ComponentPad",
+      "layerId": 1,
+      "bbox": {
+        "left": 111.9445,
+        "right": 143.6955,
+        "top": 2615.4330000000004,
+        "bottom": 2581.4170000000004
+      }
+    },
+    {
+      "primitiveId": "fe2b3df883675884e7",
+      "type": "ComponentPad",
+      "layerId": 1,
+      "bbox": {
+        "left": 289.3755,
+        "right": 321.1265,
+        "top": 2615.4330000000004,
+        "bottom": 2581.4170000000004
+      }
+    },
+    {
+      "primitiveId": "fe2b3df883675884e8",
+      "type": "ComponentPad",
+      "layerId": 1,
+      "bbox": {
+        "left": 230.0555,
+        "right": 261.8065,
+        "top": 2615.4330000000004,
+        "bottom": 2581.4170000000004
+      }
+    }
+  ],
+  "counts": {
+    "components": 2,
+    "vias": 0,
+    "tracks": 0,
+    "pours": 0,
+    "totalPrimitives": 22
+  },
+  "gerber": {
+    "name": "c2-birthday-card_Gerber",
+    "size": 1646672
+  },
+  "saved": {
+    "returned": true,
+    "exists": true,
+    "outDir": "C:/Users/fatcat/AppData/Local/Temp/wishboard/artifacts-48496/out/",
+    "outName": "c2-birthday-card_Gerber.zip"
+  },
+  "documentSaved": true
+}

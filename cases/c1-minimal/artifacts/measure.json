@@ -1,0 +1,90 @@
+{
+  "steps": [
+    "opened-pcb",
+    "read-outline",
+    "placed-art",
+    "placed-texts",
+    "measured",
+    "exported-gerber",
+    "saved-file",
+    "saved-document"
+  ],
+  "warnings": [],
+  "readyState": "ready",
+  "pcb": {
+    "uuid": "4ce0ba3da505bc0c",
+    "name": "PCB1"
+  },
+  "board": {
+    "minX": -5,
+    "minY": -5,
+    "maxX": 3154.6059999999998,
+    "maxY": 3154.6059999999998
+  },
+  "art": [
+    {
+      "id": "badge",
+      "primitiveId": "d8be11e035611d95",
+      "primitiveType": "Object",
+      "layerId": 3,
+      "fileName": "badge.png",
+      "bytes": 1199317,
+      "requested": {
+        "xMil": 590.551,
+        "yMil": 590.551,
+        "widthMil": 1968.504,
+        "heightMil": 1968.504
+      },
+      "bbox": {
+        "minX": 590.551,
+        "minY": 590.5510000000002,
+        "maxX": 2559.055,
+        "maxY": 2559.055
+      },
+      "findType": "Image"
+    }
+  ],
+  "texts": [],
+  "pads": [
+    {
+      "primitiveId": "2a7781af7d875aeee7",
+      "type": "ComponentPad",
+      "layerId": 1,
+      "bbox": {
+        "left": 313.7845,
+        "right": 345.5355,
+        "top": 317.00800000000004,
+        "bottom": 282.99199999999996
+      }
+    },
+    {
+      "primitiveId": "2a7781af7d875aeee8",
+      "type": "ComponentPad",
+      "layerId": 1,
+      "bbox": {
+        "left": 254.4645,
+        "right": 286.2155,
+        "top": 317.00800000000004,
+        "bottom": 282.99199999999996
+      }
+    }
+  ],
+  "counts": {
+    "components": 1,
+    "vias": 0,
+    "tracks": 0,
+    "pours": 0,
+    "totalPrimitives": 11
+  },
+  "gerber": {
+    "name": "c1-minimal_Gerber",
+    "size": 1619896
+  },
+  "saved": {
+    "returned": true,
+    "exists": true,
+    "outDir": "C:/Users/fatcat/AppData/Local/Temp/wishboard/artifacts-13716/out/",
+    "outName": "c1-minimal_Gerber.zip"
+  },
+  "documentSaved": true
+}

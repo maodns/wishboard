@@ -6,3 +6,7 @@ dist/
 .env.*
 .DS_Store
 Thumbs.db
+# 本机构建产物路径记录（换机器由 build 重新生成）
+cases/*/artifacts/active-project.json
+# 评测时从 bench/samples 复制的临时运行目录（只保留 samples / results）
+bench/runs/

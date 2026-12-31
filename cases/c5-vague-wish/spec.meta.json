@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-31T07:20:36.507Z",
+  "vendorKey": "glm",
+  "vendor": "智谱（GLM）",
+  "model": "z-ai/glm-5.3:free",
+  "promptSha256": "36a4e3f1003e360b6552e0ec905cebaf49462a94a26a522defc6fa9b55d3f56e",
+  "artAssets": [],
+  "maxRepair": 2,
+  "attempts": [
+    {
+      "round": 0,
+      "kind": "initial",
+      "model": "z-ai/glm-5.3:free",
+      "finishReason": "stop",
+      "usage": {
+        "prompt_tokens": 2930,
+        "completion_tokens": 4077,
+        "total_tokens": 7007,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3073,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "contentBytes": 3495,
+      "jsonParsed": true,
+      "schemaErrors": 0,
+      "dfmBlockers": 0,
+      "dfmManual": 13
+    }
+  ],
+  "finalOk": true
+}

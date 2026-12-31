@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "wishboard/spec@1",
+  "wish": "帮我做个能亮的东西，越便宜越好，最好能挂钥匙上。",
+  "summary": "做一块 20×30mm 的白底两层层钥匙扣小板：顶部两个焊盘作挂绳位、中间一个 LED 焊盘位、下方一行占位文字，用免费打样券打 5 片，不加 SMT、不拼板。",
+  "openQuestions": [
+    {
+      "question": "「能亮」是指板上的 LED 真的要点亮吗？要不要电池供电？",
+      "why": "许愿板默认不做布线、引脚全部 NC，LED 不会自己亮；真要点亮需要电池、限流电阻和手工连线，方案和成本完全不同。",
+      "assumeIfUnanswered": "只放一个 LED0603 焊盘位和两个焊盘，不布线、不放电池；用户拿到板后自行焊 LED 并用外接纽扣电池点亮。"
+    },
+    {
+      "question": "挂钥匙的方式：要不要在板顶开一个约 2mm 的挂孔？",
+      "why": "钥匙扣需要受力的孔位，规格里只能摆器件、表达不了钻孔；纯焊盘挂绳不够结实。",
+      "assumeIfUnanswered": "不开孔，按许愿板常见做法在板顶放两个焊盘当挂绳/焊接位。"
+    },
+    {
+      "question": "板面要写什么字（比如名字、短句）？",
+      "why": "字符内容决定丝印排版，用户完全没提。",
+      "assumeIfUnanswered": "只放一行中性占位文字「许愿板」，确认后再替换。"
+    },
+    {
+      "question": "板子多大合适？",
+      "why": "用户没给尺寸；板面越大成本越高，但太小字和焊盘摆不下。",
+      "assumeIfUnanswered": "取 20×30mm 的钥匙扣常见尺寸。"
+    },
+    {
+      "question": "要不要指定颜色或图案？",
+      "why": "彩色丝印需要贴图，但本案例没有可用图片素材，art 只能留空。",
+      "assumeIfUnanswered": "不放任何图片，白底纯丝印文字。"
+    }
+  ],
+  "board": {
+    "widthMm": 20,
+    "heightMm": 30,
+    "thicknessMm": 1.6,
+    "layers": 2,
+    "material": "FR-4",
+    "solderMask": "white",
+    "surfaceFinish": "沉金",
+    "silkscreenProcess": "嘉立创EDA彩色丝印"
+  },
+  "art": [],
+  "texts": [
+    {
+      "id": "t1",
+      "content": "许愿板",
+      "layer": "top_silkscreen",
+      "xMm": 5,
+      "yMm": 22,
+      "heightMm": 2,
+      "strokeMm": 0.3,
+      "mirror": false,
+      "align": "center"
+    }
+  ],
+  "components": [
+    {
+      "ref": "J1",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "NC",
+      "lcsc": null,
+      "pins": {
+        "1": "NC",
+        "2": "NC"
+      },
+      "xMm": 7,
+      "yMm": 3,
+      "rotationDeg": 0
+    },
+    {
+      "ref": "J2",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "NC",
+      "lcsc": null,
+      "pins": {
+        "1": "NC",
+        "2": "NC"
+      },
+      "xMm": 13,
+      "yMm": 3,
+      "rotationDeg": 0
+    },
+    {
+      "ref": "D1",
+      "symbol": "LED",
+      "footprint": "LED0603",
+      "value": "LED",
+      "lcsc": null,
+      "pins": {
+        "1": "NC",
+        "2": "NC"
+      },
+      "xMm": 10,
+      "yMm": 12,
+      "rotationDeg": 0
+    }
+  ],
+  "assembly": {
+    "smt": false,
+    "panel": {
+      "enabled": false,
+      "vcut": false,
+      "railWidthMm": 0,
+      "count": 1
+    }
+  },
+  "order": {
+    "quantity": 5,
+    "useFreeSampleCoupon": true
+  },
+  "notes": [
+    "按假设执行：用户未回答任何问题，全部采用 openQuestions 里的保守假设。",
+    "「能亮」按最保守方式处理：只放 LED 焊盘位，不布线、不放电池，需要用户自行焊接供电才能点亮；若要出厂即亮需改为带布线的电路板方案，超出许愿板（不布线）范围。",
+    "挂钥匙按常见做法用顶部两个焊盘当挂绳/焊接位；若受力要求高，建议后续加开约 2mm 挂孔。",
+    "成本取舍：20×30mm 两层 1.6mm 板、不加 SMT、不拼板，用免费打样券打 5 片，是当前工艺下最便宜的合规组合。",
+    "本案例无可用图片素材，art 为空，板面为白底纯文字；文字「许愿板」仅为占位，等用户确认内容后替换。",
+    "文字为中文，高度取 2mm（≥1.5mm 要求）、线宽 0.3mm（≥0.15mm 要求）；文字与焊盘分区摆放，未压焊盘。"
+  ]
+}

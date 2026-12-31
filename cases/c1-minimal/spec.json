@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "wishboard/spec@1",
+  "wish": "给我做一块 8 厘米见方的徽章板，正面印我给的这张徽章图案，右上角留一个焊盘位，板子要能直接下单做彩色丝印。",
+  "summary": "80×80mm 双层彩色丝印徽章板，正面居中 50×50mm 徽章图案，右上角一个 R0603 焊盘位",
+  "openQuestions": [
+    {
+      "question": "焊盘位后续要焊什么（挂绳、LED 还是测试点）？",
+      "why": "决定封装与是否需要布线；本板不做布线，焊盘仅作机械/焊接预留",
+      "assumeIfUnanswered": "按 R0603 两脚焊盘预留，不布线"
+    }
+  ],
+  "board": {
+    "widthMm": 80,
+    "heightMm": 80,
+    "thicknessMm": 1.6,
+    "layers": 2,
+    "material": "FR-4",
+    "solderMask": "white",
+    "surfaceFinish": "沉金",
+    "silkscreenProcess": "嘉立创EDA彩色丝印"
+  },
+  "art": [
+    { "id": "badge", "file": "art/badge.png", "layer": "top_silkscreen", "xMm": 15, "yMm": 15, "widthMm": 50, "heightMm": 50 }
+  ],
+  "texts": [],
+  "components": [
+    { "ref": "R1", "symbol": "RES", "footprint": "R0603", "value": "10k", "lcsc": "C25804", "pins": { "1": "NC", "2": "NC" }, "xMm": 7.62, "yMm": 7.62, "rotationDeg": 0 }
+  ],
+  "assembly": { "smt": false, "panel": { "enabled": false, "vcut": false, "railWidthMm": 0, "count": 1 } },
+  "order": { "quantity": 5, "useFreeSampleCoupon": true },
+  "notes": [
+    "本规格为人工撰写（用于验证最小闭环），不是模型产出；模型产出的案例见 cases/c2-* 与 bench/。",
+    "图案 50×50mm 居中，四周距板边 15mm，远大于 1mm 建议值。"
+  ]
+}

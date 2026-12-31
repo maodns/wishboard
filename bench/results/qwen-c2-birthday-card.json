@@ -1,0 +1,14 @@
+{
+  "vendor": "qwen",
+  "vendorName": "阿里云（通义千问）",
+  "model": "qwen/qwen3.7-plus",
+  "sample": "c2-birthday-card",
+  "ok": false,
+  "ms": 1212,
+  "attempts": null,
+  "schemaErrors": null,
+  "blockers": null,
+  "manual": null,
+  "error": "LlmError: 模型接口返回 HTTP 402\n    at chatOnce (E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\lib\\llm.js:60:11)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Object.chat (E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\lib\\llm.js:92:14)\n    at async callModel (E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\bin\\wish.js:132:12)\n    at async runSpec (E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\bin\\wish.js:172:17",
+  "at": "2026-12-31T07:20:59.760Z"
+}

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "wishboard/spec@1",
+  "wish": "做一块 5 乘 7 厘米的生日礼物小牌，正面印我给的这张徽章图案，图案下面写「生日快乐」四个字，左下角留两个焊盘当挂绳孔。",
+  "summary": "做一块 50×70mm 双面 FR-4 白色阻焊小牌，正面彩色丝印居中印 40×40mm 徽章图案，图案下方居中印「生日快乐」，左下角并排放两个 R0603 焊盘作挂绳位。",
+  "openQuestions": [
+    {
+      "question": "挂绳孔用贴片焊盘还是钻孔？",
+      "why": "许愿说「两个焊盘」，但可用器件库只有贴片封装（R0603 等），没有带钻孔的焊盘；若想直接穿绳需要 ≥1mm 的钻孔。",
+      "assumeIfUnanswered": "用两个 R0603 贴片焊盘并排放置，作为焊接挂环/跳线的挂绳位。"
+    },
+    {
+      "question": "「生日快乐」用什么颜色？",
+      "why": "彩色丝印支持多色，白阻焊底板上白色字符不可见，需指定颜色。",
+      "assumeIfUnanswered": "用深蓝色字符，与徽章主色协调。"
+    }
+  ],
+  "board": {
+    "widthMm": 50,
+    "heightMm": 70,
+    "thicknessMm": 1.6,
+    "layers": 2,
+    "material": "FR-4",
+    "solderMask": "white",
+    "surfaceFinish": "沉金",
+    "silkscreenProcess": "嘉立创EDA彩色丝印"
+  },
+  "art": [
+    {
+      "id": "badge",
+      "file": "art/badge.png",
+      "layer": "top_silkscreen",
+      "xMm": 5,
+      "yMm": 5,
+      "widthMm": 40,
+      "heightMm": 40
+    }
+  ],
+  "texts": [
+    {
+      "id": "t1",
+      "content": "生日快乐",
+      "layer": "top_silkscreen",
+      "xMm": 17,
+      "yMm": 48,
+      "heightMm": 4,
+      "strokeMm": 0.3,
+      "mirror": false,
+      "align": "center"
+    }
+  ],
+  "components": [
+    {
+      "ref": "J1",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "NC",
+      "lcsc": null,
+      "pins": {
+        "1": "NC",
+        "2": "NC"
+      },
+      "xMm": 4,
+      "yMm": 66,
+      "rotationDeg": 0
+    },
+    {
+      "ref": "J2",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "NC",
+      "lcsc": null,
+      "pins": {
+        "1": "NC",
+        "2": "NC"
+      },
+      "xMm": 7,
+      "yMm": 66,
+      "rotationDeg": 0
+    }
+  ],
+  "assembly": {
+    "smt": false,
+    "panel": {
+      "enabled": false,
+      "vcut": false,
+      "railWidthMm": 0,
+      "count": 1
+    }
+  },
+  "order": {
+    "quantity": 5,
+    "useFreeSampleCoupon": true
+  },
+  "notes": [
+    "板子按 50×70mm（5×7cm）设计，徽章为 1024×1024 方图，按 40×40mm 等比居中放置，四周留白 ≥5mm。",
+    "「生日快乐」按 4mm 字高估算宽约 16mm，以 x=17 近似居中；实际字符宽度以渲染实测外接矩形为准，如需精确居中请在预览中微调。",
+    "挂绳位按假设用两个 R0603 贴片焊盘并排实现（中心距 3mm，距板边 ≥3mm），器件库无钻孔类焊盘；若要直接穿绳的圆孔请告知，需另行处理。",
+    "文字颜色按假设用深蓝色；白阻焊底板上请勿选白色字符。",
+    "所有引脚均为 NC，不做布线，仅作装饰/挂绳用途。"
+  ]
+}

@@ -1,9 +1,9 @@
 {
-  "name": "wishboard-c1",
+  "name": "c1-minimal",
   "sheet": "Schematic1",
   "board": {
-    "width": 3150,
-    "height": 3150,
+    "width": 3149.606,
+    "height": 3149.606,
     "layers": 2
   },
   "parts": [
@@ -11,17 +11,32 @@
       "id": "R1",
       "symbol": "RES",
       "footprint": "R0603",
-      "value": "10k",
-      "pins": { "1": "NC", "2": "NC" }
+      "pins": {
+        "1": "NC",
+        "2": "NC"
+      },
+      "value": "10k"
     }
   ],
   "sch": {
-    "place": { "R1": [100, 100, 0] },
+    "place": {
+      "R1": [
+        100,
+        100,
+        0
+      ]
+    },
     "wires": []
   },
   "pcb": {
     "mode": "routed",
-    "place": { "R1": [300, 300, 0] },
+    "place": {
+      "R1": [
+        300,
+        300,
+        0
+      ]
+    },
     "tracks": [],
     "vias": []
   }
