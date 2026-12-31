@@ -4,8 +4,8 @@
 
 | 案例 | 输入 | 测什么 | 产物（`artifacts/`） |
 | --- | --- | --- | --- |
-| [c1-minimal](c1-minimal/) | 人工撰写的 `spec.json` + 徽章图 | 最小闭环：80×80mm 板，1 张图案 + 1 个 0603 焊盘 | Gerber（含 FCTS）、实测几何、DFM 报告、成本报告 |
-| [c2-birthday-card](c2-birthday-card/) | `wish.md` + 徽章图（**模型生成规格**） | 50×70mm 生日小牌：1 张图 + 「生日快乐」文字 + 2 个焊盘 | 同 C1 |
+| [c1-minimal](c1-minimal/) | 人工撰写的 `spec.json` + 徽章图 | 最小闭环：80×80mm 板，1 张图案 + 1 个 0603 器件（2 焊盘） | Gerber（含 FCTS）、实测几何、DFM 报告、成本报告 |
+| [c2-birthday-card](c2-birthday-card/) | `wish.md` + 徽章图（**模型生成规格**） | 50×70mm 生日小牌：1 张图 + 「生日快乐」文字 + 2 个 0603 器件（4 焊盘） | 同 C1 |
 | [c3-violations](c3-violations/) | 故意埋雷的 `spec.json` | 工艺规则能不能拦下违规 | `dfm.spec.md`（2 条 blocker） |
 | [c4-procurement](c4-procurement/) | `spec.json`（3 种器件状态） | 可采购性 / 成本内核 | `cost.json` |
 | [c5-vague-wish](c5-vague-wish/) | `wish.md` 模糊许愿（模型生成规格） | 信息不足时是否显式追问 | `spec.json`（5 条 openQuestions） |
