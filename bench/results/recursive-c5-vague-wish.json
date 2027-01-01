@@ -1,0 +1,14 @@
+{
+  "vendor": "recursive",
+  "vendorName": "Recursive",
+  "model": "recursive/flint-v1.1:free",
+  "sample": "c5-vague-wish",
+  "ok": false,
+  "ms": 600025,
+  "attempts": null,
+  "schemaErrors": null,
+  "blockers": null,
+  "manual": null,
+  "error": "超时：单样例超过 600s 被终止（模型接口限流退避或无响应），未取得结果",
+  "at": "2027-01-01T01:46:32.638Z"
+}

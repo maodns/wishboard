@@ -1,0 +1,14 @@
+{
+  "vendor": "liquid",
+  "vendorName": "LiquidAI",
+  "model": "liquid/lfm-3-1.7b:free",
+  "sample": "c2-birthday-card",
+  "ok": false,
+  "ms": 204782,
+  "attempts": null,
+  "schemaErrors": null,
+  "blockers": null,
+  "manual": null,
+  "error": "LlmError: 模型返回内容为空\n    at chatOnce (E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\lib\\llm.js:78:11)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Object.chat (E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\lib\\llm.js:98:14)\n    at async callModel (E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\bin\\wish.js:148:12)\n    at async runSpec (E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\bin\\wish.js:188:17)\n    a",
+  "at": "2027-01-01T01:22:44.198Z"
+}

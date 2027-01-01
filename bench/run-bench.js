@@ -125,6 +125,8 @@ const md = ['# 多模型实测结果（自动生成）', '', `生成时间：${n
 for (const r of allRecs) md.push(`| ${r.vendorName} | ${r.model} | ${r.sample} | ${r.ok ? '通过' : '未通过'} | ${((r.ms || 0) / 1000).toFixed(1)}s | ${r.attempts ?? '-'} | ${r.schemaErrors ?? '-'} | ${r.blockers ?? '-'} | ${r.openQuestions ?? '-'} | ${r.error ? r.error.replace(/\|/g, '/').replace(/\s+/g, ' ').slice(0, 120) : ''} |`);
 
 // 厂商级统计：按厂商去重（同一厂商多个模型算一家）
+// 口径：必须**该厂商的全部样例都通过**才算「实测通过」；只过部分样例的单独列为「部分通过」。
+// （旧逻辑 v.pass > 0 会把 1/2 通过的厂商也算进通过数，与表头「只计实测通过」矛盾。）
 const byVendor = new Map();
 for (const r of allRecs) {
   const key = r.vendorName || r.vendor;
@@ -134,10 +136,15 @@ for (const r of allRecs) {
   v.total += 1;
   if (r.ok) v.pass += 1;
 }
-const passedVendors = [...byVendor.values()].filter((v) => v.pass > 0);
-md.push('', '## 厂商级汇总', '', `- 参测厂商 ${byVendor.size} 家，其中**实测通过 ${passedVendors.length} 家**：${passedVendors.map((v) => v.vendor).join('、') || '无'}`);
-md.push(`- 通过厂商使用的模型：${passedVendors.map((v) => `${v.vendor}（${[...v.models].join(' / ')}）`).join('；') || '无'}`);
-md.push(`- 未通过厂商：${[...byVendor.values()].filter((v) => v.pass === 0).map((v) => `${v.vendor}（${v.total} 次全败）`).join('、') || '无'}`);
+const passedVendors = [...byVendor.values()].filter((v) => v.total > 0 && v.pass === v.total);
+const partialVendors = [...byVendor.values()].filter((v) => v.pass > 0 && v.pass < v.total);
+const failedVendors = [...byVendor.values()].filter((v) => v.pass === 0);
+md.push('', '## 厂商级汇总', '', `- 参测厂商 ${byVendor.size} 家，其中**全部样例实测通过 ${passedVendors.length} 家**：${passedVendors.map((v) => v.vendor).join('、') || '无'}`);
+md.push(`- 全部通过的厂商使用的模型：${passedVendors.map((v) => `${v.vendor}（${[...v.models].join(' / ')}）`).join('；') || '无'}`);
+if (partialVendors.length) {
+  md.push(`- **部分通过（不计入通过数）**：${partialVendors.map((v) => `${v.vendor} ${v.pass}/${v.total}`).join('、')}`);
+}
+md.push(`- 未通过厂商：${failedVendors.map((v) => `${v.vendor}（${v.total} 次全败）`).join('、') || '无'}`);
 
 fs.writeFileSync(path.join(resultsDir, 'SUMMARY.md'), md.join('\n') + '\n', 'utf8');
 console.log('\n已写 bench/results/SUMMARY.md');

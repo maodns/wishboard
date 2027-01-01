@@ -70,7 +70,7 @@ node bin/wish.js all --case cases/c1-minimal --reuse-spec
 | 工艺规则自检（39 条，30 blocker / 9 warning，每条带官方出处） | ✅ | C3 埋雷被拦下 2 条 blocker；C1/C2 verify 各 10 条通过 |
 | 可采购性（立创商城公开商品页） | ✅ | C4：C25804 可采购（库存 8,697,200，阶梯价 0.0014 USD），C9999999 查无此编号 |
 | 成本报告 | ⚠️ 部分 | 器件 USD 阶梯价 + SMT 官方示例模型；PCB 报价缺数据源 → 留空不估算 |
-| 多模型实测 | ✅ 4 家通过 | 智谱 GLM、NVIDIA、Particle AI、Prime Intellect 各 2/2 样例，**全部使用免费档（`:free`）**；DeepSeek / 通义千问 / MiniMax 因 402 余额不足未通过。官方 FAQ 07：不限模型厂商、不要求接入所有厂商，**成本更低的模型仍能取得良好效果是加分项** |
+| 多模型实测 | ✅ 4 家全通过 | 参测 10 家，**全部样例通过 4 家**：智谱 GLM、NVIDIA（2 个模型 4/4）、Particle AI、Prime Intellect，**全部使用免费档（`:free`）**；LiquidAI 1/2 部分通过（不计入）；DeepSeek / 通义千问 / MiniMax 因 402 余额不足、Google 429 限流、Recursive 超时未通过。官方 FAQ 07：不限模型厂商、不要求接入所有厂商，**成本更低的模型仍能取得良好效果是加分项** |
 
 ## 与现有工具的差异
 
@@ -112,7 +112,7 @@ out/              运行产物（不入库）
 - 图案规整的阈值（颜色数上限、最小线宽）是**工程经验默认值**——官方规则表没有这两条规则，报告里显式标注，不能当作官方要求。
 - 加粗只涂「透明 / 本就是细线」的像素，被实心区域夹住的细线无法加宽；残留比例如实报告，超过不透明像素 1% 时提示人工确认。
 - 真实打样闭环（A9）**程序侧已完成**（`order` 命令打提交包 + 核对清单），但**真实下单与实拍尚未完成**——需本人在立创下单页上传 `artifacts/<case>_order_bundle.zip` 并付款。官方 CLI 无 order 命令；`eda.pcb_ManufactureData.getPcbOrderUrl()` 需云端工程，本地 `.eprj3` + OFFLINE 下会永久挂起（实测，见 P-17）。
-- 多模型实测受 OpenRouter 余额限制：DeepSeek / 通义千问 / MiniMax 三家 402 未通过，报告如实记录。
+- 多模型实测受 OpenRouter 余额与限流限制：DeepSeek / 通义千问 / MiniMax 三家 402、Google 429、Recursive 超时未通过，LiquidAI 仅 1/2；报告如实记录，「通过」只认全部样例通过。
 
 原则：**不能确认的事一律显式提示，不给「假成功」。**
 
