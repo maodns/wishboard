@@ -118,4 +118,5 @@ out/              运行产物（不入库）
 
 ## 许可证
 
-MIT
+MIT，见 [LICENSE](LICENSE)。第三方组件（`vendor/easyeda-eprj3-skill`，同为 MIT）已在 LICENSE 中声明。
+嘉立创 EDA 专业版客户端与 `lceda-pro` CLI 为嘉立创官方软件，不随本仓库分发。

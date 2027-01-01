@@ -1,0 +1,32 @@
+MIT License
+
+Copyright (c) 2026 WishBoard contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## 第三方组件
+
+- `vendor/easyeda-eprj3-skill`：嘉立创官方工程构建器，MIT License，
+  Copyright (c) 2026 easyeda-eprj3-skill contributors（以 git submodule 方式引入，
+  固定 commit 594be6e，许可证全文见该目录下的 `LICENSE`）。
+- 嘉立创 EDA 专业版客户端与 `lceda-pro` CLI 为嘉立创官方软件，不随本仓库分发；
+  本仓库仅通过其公开 CLI / 扩展 API 调用。
+- 案例中的图案素材（`cases/*/art/`）由项目作者提供，仅用于演示与验证。
