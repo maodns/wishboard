@@ -7,7 +7,7 @@
     "outName": "c1-minimal_manufacture.zip",
     "stageAttempts": [
       {
-        "root": "C:\\Users\\fatcat\\WorkBuddy\\WorkBuddyMulti\\home-2\\AppData\\Local\\Temp\\wishboard\\artifacts-52796",
+        "root": "C:\\Users\\fatcat\\WorkBuddy\\WorkBuddyMulti\\home-2\\AppData\\Local\\Temp\\wishboard\\artifacts-39380",
         "probeOk": true,
         "probe": {
           "ok": true,
@@ -19,22 +19,23 @@
         }
       }
     ],
-    "sessionId": "a95385d3-ddf8-41f2-ba24-a5b9af747bbe",
+    "sessionId": "6aa88a46-ae55-4304-a739-6c22a40ae010",
     "modeSwitch": {
-      "sessionId": "a95385d3-ddf8-41f2-ba24-a5b9af747bbe",
+      "sessionId": "6aa88a46-ae55-4304-a739-6c22a40ae010",
       "requested": "OFFLINE",
       "previous": "ONLINE",
       "mode": "OFFLINE",
       "changed": true,
       "reloaded": true
     },
-    "stageRoot": "C:\\Users\\fatcat\\WorkBuddy\\WorkBuddyMulti\\home-2\\AppData\\Local\\Temp\\wishboard\\artifacts-52796",
+    "stageRoot": "C:\\Users\\fatcat\\WorkBuddy\\WorkBuddyMulti\\home-2\\AppData\\Local\\Temp\\wishboard\\artifacts-39380",
     "staged": [],
     "copied": [
       "c1-minimal_BOM_pcb.csv",
       "c1-minimal_BOM_sch.csv",
       "c1-minimal_Netlist_pcb.enet",
-      "c1-minimal_Netlist_sch.enet"
+      "c1-minimal_Netlist_sch.enet",
+      "c1-minimal_PickAndPlace.csv"
     ]
   },
   "error": null

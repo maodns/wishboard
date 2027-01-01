@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2027-01-01T01:08:26.863Z",
+  "case": "c1-minimal",
+  "bundle": {
+    "file": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\artifacts\\c1-minimal_order_bundle.zip",
+    "bytes": 1620751
+  },
+  "files": [
+    {
+      "key": "gerber",
+      "label": "Gerber 压缩包（含彩色丝印制造文件）",
+      "file": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\artifacts\\c1-minimal_Gerber.zip",
+      "bytes": 1619894
+    },
+    {
+      "key": "bomPcb",
+      "label": "PCB BOM",
+      "file": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\artifacts\\c1-minimal_BOM_pcb.csv",
+      "bytes": 254
+    },
+    {
+      "key": "pickAndPlace",
+      "label": "坐标文件（PickAndPlace）",
+      "file": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\artifacts\\c1-minimal_PickAndPlace.csv",
+      "bytes": 486
+    },
+    {
+      "key": "netlistPcb",
+      "label": "PCB 网表",
+      "file": "E:\\AI-WORKSPACE\\嘉立创比赛\\wishboard\\cases\\c1-minimal\\artifacts\\c1-minimal_Netlist_pcb.enet",
+      "bytes": 1929
+    }
+  ],
+  "board": {
+    "widthMm": 80,
+    "heightMm": 80,
+    "thicknessMm": 1.6,
+    "layers": 2,
+    "material": "FR-4",
+    "solderMask": "white",
+    "surfaceFinish": "沉金",
+    "silkscreenProcess": "嘉立创EDA彩色丝印"
+  },
+  "quantity": 5,
+  "useFreeSampleCoupon": true,
+  "orderParams": [
+    {
+      "item": "板材",
+      "want": "FR-4",
+      "got": "FR-4",
+      "ok": true
+    },
+    {
+      "item": "层数",
+      "want": "2 或 4",
+      "got": 2,
+      "ok": true
+    },
+    {
+      "item": "阻焊颜色",
+      "want": "白色",
+      "got": "white",
+      "ok": true
+    },
+    {
+      "item": "焊盘喷镀",
+      "want": "沉金",
+      "got": "沉金",
+      "ok": true
+    },
+    {
+      "item": "字符工艺",
+      "want": "嘉立创EDA彩色丝印",
+      "got": "嘉立创EDA彩色丝印",
+      "ok": true
+    }
+  ],
+  "orderParamsOk": true,
+  "manualConfirm": [
+    {
+      "rule": "CS-01",
+      "text": "在 EDA 编辑器内确认「使用嘉立创彩色丝印工艺」开关已开启（无 API 可查）"
+    },
+    {
+      "rule": "CS-05",
+      "text": "下单页生成生产稿后，确认 CAM 调整未超过 0.2mm（只能在生产稿阶段确认）"
+    },
+    {
+      "rule": "CS-09",
+      "text": "若使用工艺边，按嘉立创工艺边执行标准核对（program 无法判定）"
+    },
+    {
+      "rule": "—",
+      "text": "确认 Gerber 压缩包内的彩色丝印文件（FCTS/FCBS/FCBM/FCBO）在下单页被识别为彩色丝印"
+    },
+    {
+      "rule": "—",
+      "text": "付款前确认贴片器件有货（官方下单指引要求）"
+    }
+  ],
+  "note": "本命令只准备提交物与核对清单，**不会下单**。真实下单需在立创下单页人工上传并付款。"
+}

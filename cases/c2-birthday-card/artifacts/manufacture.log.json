@@ -7,7 +7,7 @@
     "outName": "c2-birthday-card_manufacture.zip",
     "stageAttempts": [
       {
-        "root": "C:\\Users\\fatcat\\WorkBuddy\\WorkBuddyMulti\\home-2\\AppData\\Local\\Temp\\wishboard\\artifacts-42560",
+        "root": "C:\\Users\\fatcat\\WorkBuddy\\WorkBuddyMulti\\home-2\\AppData\\Local\\Temp\\wishboard\\artifacts-32968",
         "probeOk": true,
         "probe": {
           "ok": true,
@@ -19,22 +19,23 @@
         }
       }
     ],
-    "sessionId": "a4a381b3-839d-49fb-a633-1b8d7869af0d",
+    "sessionId": "56f291cc-f1e1-4fab-ac7d-4329032f9de8",
     "modeSwitch": {
-      "sessionId": "a4a381b3-839d-49fb-a633-1b8d7869af0d",
+      "sessionId": "56f291cc-f1e1-4fab-ac7d-4329032f9de8",
       "requested": "OFFLINE",
       "previous": "ONLINE",
       "mode": "OFFLINE",
       "changed": true,
       "reloaded": true
     },
-    "stageRoot": "C:\\Users\\fatcat\\WorkBuddy\\WorkBuddyMulti\\home-2\\AppData\\Local\\Temp\\wishboard\\artifacts-42560",
+    "stageRoot": "C:\\Users\\fatcat\\WorkBuddy\\WorkBuddyMulti\\home-2\\AppData\\Local\\Temp\\wishboard\\artifacts-32968",
     "staged": [],
     "copied": [
       "c2-birthday-card_BOM_pcb.csv",
       "c2-birthday-card_BOM_sch.csv",
       "c2-birthday-card_Netlist_pcb.enet",
-      "c2-birthday-card_Netlist_sch.enet"
+      "c2-birthday-card_Netlist_sch.enet",
+      "c2-birthday-card_PickAndPlace.csv"
     ]
   },
   "error": null

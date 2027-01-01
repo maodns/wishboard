@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T15:18:49.735Z",
+  "generatedAt": "2027-01-01T01:09:14.177Z",
   "case": "c2-birthday-card",
   "docs": {
     "page": {
@@ -44,6 +44,13 @@
       "type": null,
       "savedReturn": true,
       "exists": true
+    },
+    "pickAndPlace": {
+      "outName": "c2-birthday-card_PickAndPlace.csv",
+      "size": 668,
+      "type": "text/csv",
+      "savedReturn": true,
+      "exists": true
     }
   },
   "comparison": {
@@ -57,6 +64,7 @@
     "sch": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t2\tRES\tJ1,J2\tR0603\t\t\t\t\t\n",
     "pcb": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t2\tR0603\tJ1,J2\tR0603\t\t\t\t\t\n"
   },
+  "pickAndPlace": "��D\u0000e\u0000s\u0000i\u0000g\u0000n\u0000a\u0000t\u0000o\u0000r\u0000\t\u0000D\u0000e\u0000v\u0000i\u0000c\u0000e\u0000\t\u0000F\u0000o\u0000o\u0000t\u0000p\u0000r\u0000i\u0000n\u0000t\u0000\t\u0000M\u0000i\u0000d\u0000 \u0000X\u0000\t\u0000M\u0000i\u0000d\u0000 \u0000Y\u0000\t\u0000R\u0000e\u0000f\u0000 \u0000X\u0000\t\u0000R\u0000e\u0000f\u0000 \u0000Y\u0000\t\u0000P\u0000a\u0000d\u0000 \u0000X\u0000\t\u0000P\u0000a\u0000d\u0000 \u0000Y\u0000\t\u0000P\u0000i\u0000n\u0000s\u0000\t\u0000L\u0000a\u0000y\u0000e\u0000r\u0000\t\u0000R\u0000o\u0000t\u0000a\u0000t\u0000i\u0000o\u0000n\u0000\t\u0000S\u0000M\u0000D\u0000\t\u0000C\u0000o\u0000m\u0000m\u0000e\u0000n\u0000t\u0000\t\u0000V\u0000a\u0000l\u0000u\u0000e\u0000\t\u0000T\u0000y\u0000p\u0000e\u0000\t\u0000S\u0000u\u0000p\u0000p\u0000l\u0000i\u0000e\u0000r\u0000\t\u0000D\u0000a\u0000t\u0000a\u0000s\u0000h\u0000e\u0000e\u0000t\u0000\r\u0000\n\u0000\"\u0000J\u00001\u0000\"\u0000\t\u0000\"\u0000R\u00000\u00006\u00000\u00003\u0000\"\u0000\t\u0000\"\u0000R\u00000\u00006\u00000\u00003\u0000\"\u0000\t\u0000\"\u00004\u0000m\u0000m\u0000\"\u0000\t\u0000\"\u00006\u00006\u0000m\u0000m\u0000\"\u0000\t\u0000\"\u00004\u0000m\u0000m\u0000\"\u0000\t\u0000\"\u00006\u00006\u0000m\u0000m\u0000\"\u0000\t\u0000\"\u00003\u0000.\u00002\u00004\u00007\u0000m\u0000m\u0000\"\u0000\t\u0000\"\u00006\u00006\u0000m\u0000m\u0000\"\u0000\t\u0000\"\u00002\u0000\"\u0000\t\u0000\"\u0000T\u0000\"\u0000\t\u0000\"\u00000\u0000\"\u0000\t\u0000\"\u0000Y\u0000e\u0000s\u0000\"\u0000\t\u0000\"\u0000R\u00000\u00006\u00000\u00003\u0000\"\u0000\t\u0000\"\u0000\"\u0000\t\u0000\"\u0000\"\u0000\t\u0000\"\u0000\"\u0000\t\u0000\"\u0000\"\u0000\r\u0000\n\u0000\"\u0000J\u00002\u0000\"\u0000\t\u0000\"\u0000R\u00000\u00006\u00000\u00003\u0000\"\u0000\t\u0000\"\u0000R\u00000\u00006\u00000\u00003\u0000\"\u0000\t\u0000\"\u00007\u0000m\u0000m\u0000\"\u0000\t\u0000\"\u00006\u00006\u0000m\u0000m\u0000\"\u0000\t\u0000\"\u00007\u0000m\u0000m\u0000\"\u0000\t\u0000\"\u00006\u00006\u0000m\u0000m\u0000\"\u0000\t\u0000\"\u00006\u0000.\u00002\u00004\u00007\u0000m\u0000m\u0000\"\u0000\t\u0000\"\u00006\u00006\u0000m\u0000m\u0000\"\u0000\t\u0000\"\u00002\u0000\"\u0000\t\u0000\"\u0000T\u0000\"\u0000\t\u0000\"\u00000\u0000\"\u0000\t\u0000\"\u0000Y\u0000e\u0000s\u0000\"\u0000\t\u0000\"\u0000R\u00000\u00006\u00000\u00003\u0000\"\u0000\t\u0000\"\u0000\"\u0000\t\u0000\"\u0000\"\u0000\t\u0000\"\u0000\"\u0000\t\u0000\"\u0000\"\u0000\r\u0000\n\u0000",
   "warnings": [],
   "ok": true
 }

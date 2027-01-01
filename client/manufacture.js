@@ -5,9 +5,12 @@
 //   1) 等工程就绪、轮询取原理图页与 PCB（工程树异步刷新，必须轮询，见 P-02）
 //   2) 打开原理图页 → 等画布落稳（waitForAllDocsConsistent，仅原理图编辑器激活时可用）
 //   3) 导出原理图 BOM（csv = UTF-16LE + 制表符）与原理图网表
-//   4) 打开 PCB → 导出 PCB BOM 与 PCB 网表
+//   4) 打开 PCB → 导出 PCB BOM、PCB 网表、**坐标文件（PickAndPlace）**
 //   5) 用 sys_Tool.netlistComparison 比对原理图 ↔ PCB 网表
 //   6) 全部落盘到 outDir（纯 ASCII 临时目录，见 P-03）
+//
+// 坐标文件为什么必须导出：官方下单指引要求「把 Gerber 压缩包、BOM 和坐标文件上传到立创下单页面」
+// （见 raw/2026-12-25-教程-用AI调用CLI设计PCB.html）。此前只导了 Gerber + BOM + 网表，缺坐标文件。
 //
 // 三个实测坑（2026-12-31，详见 docs/踩坑记录.md）：
 //   M-01 getNetlistFile 的 netlistType 必须传枚举 **value**（如 'JLCEDA'），传枚举名（'JLCEDA_PRO'）返回 undefined
@@ -17,7 +20,7 @@
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const { outDir, caseName = 'wishboard' } = __args;
 
-const result = { steps: [], warnings: [], files: {}, bom: {}, netlist: {}, comparison: null };
+const result = { steps: [], warnings: [], files: {}, bom: {}, netlist: {}, pickAndPlace: null, comparison: null };
 
 // ---------------------------------------------------------------- 1) 就绪 + 轮询取文档
 let readyState = '';
@@ -132,6 +135,19 @@ try {
     result.warnings.push('PCB 网表返回 undefined');
   }
 } catch (e) { result.warnings.push('PCB 网表导出失败：' + String(e && e.message || e)); }
+
+// ---------------------------------------------------------------- 3b) 坐标文件（PickAndPlace）
+// 官方下单需要 Gerber + BOM + 坐标文件三件。签名为 (fileName, fileType, unit)。
+// 单位取 mm：下单页与坐标文件默认按 mm 核对，mil 易出现小数位误差。
+try {
+  const f = await eda.pcb_ManufactureData.getPickAndPlaceFile(caseName + '_PickAndPlace', 'csv', 'mm');
+  if (f) {
+    result.files.pickAndPlace = await save(f, `${caseName}_PickAndPlace.csv`);
+    result.pickAndPlace = await readText(f, 'utf-8');
+  } else {
+    result.warnings.push('坐标文件返回 undefined（可能工程内没有贴片器件）');
+  }
+} catch (e) { result.warnings.push('坐标文件导出失败：' + String(e && e.message || e)); }
 
 // ---------------------------------------------------------------- 4) 网表一致性比对
 try {

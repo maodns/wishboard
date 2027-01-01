@@ -49,8 +49,9 @@ if (wantsHelp) {
   build      规格 → design.json → 嘉立创 EDA 工程（调用 vendor/easyeda-eprj3-skill）
   fabricate  客户端内放置图案/文字、实测几何、导出带彩色丝印制造文件的 Gerber
   verify     产物级校验（压缩包内容 + Gerber 格式 + 实测几何规则）
-  manufacture 导出 BOM + 网表，并比对原理图 ↔ PCB 网表一致性
+  manufacture 导出 BOM + 网表 + 坐标文件，并比对原理图 ↔ PCB 网表一致性
   cost       成本与可采购性报告
+  order      打下单提交包（Gerber + BOM + 坐标文件）并生成 CS-13 下单参数核对清单（不会自动下单）
   all        以上全部（默认重新生成规格；加 --reuse-spec 则沿用已有 spec.json）
 
 选项：
@@ -58,6 +59,7 @@ if (wantsHelp) {
   --max-repair <n>  模型自修复轮数上限（默认 2）
   --reuse-spec      all 模式下沿用已有 spec.json，不调模型
   --cli <path>      lceda-pro 可执行文件（默认走 PATH 或 LCEDA_PRO_CLI）
+  --order           all 模式下额外打下单提交包与 CS-13 核对清单（不会下单）
 
 art 专用：
   --max-colors <n>    颜色数上限（默认 8；工程经验值，官方未规定）
@@ -673,6 +675,7 @@ function runManufacture() {
     files,
     comparison: cmp,
     bom: { sch: v.bom ? v.bom.sch : null, pcb: v.bom ? v.bom.pcb : null },
+    pickAndPlace: v.pickAndPlace || null,
     warnings: v.warnings || [],
     ok: missing.length === 0 && cmp.ok === true
   };
@@ -689,11 +692,19 @@ function runManufacture() {
   md.push('');
   md.push('| 文件 | 大小 | 落盘二次确认 |');
   md.push('|---|---|---|');
-  const label = { bomSch: '原理图 BOM', netlistSch: '原理图网表', bomPcb: 'PCB BOM', netlistPcb: 'PCB 网表' };
-  ['bomSch', 'netlistSch', 'bomPcb', 'netlistPcb'].forEach((k) => {
+  const label = {
+    bomSch: '原理图 BOM',
+    netlistSch: '原理图网表',
+    bomPcb: 'PCB BOM',
+    netlistPcb: 'PCB 网表',
+    pickAndPlace: '坐标文件（PickAndPlace）'
+  };
+  ['bomSch', 'netlistSch', 'bomPcb', 'netlistPcb', 'pickAndPlace'].forEach((k) => {
     const f = files[k];
     md.push(`| ${label[k]}（${f ? f.outName : '缺失'}） | ${f ? f.size + ' 字节' : '-'} | ${f && f.exists ? '已确认存在' : '**未确认**'} |`);
   });
+  md.push('');
+  md.push('> 官方下单指引要求上传 **Gerber 压缩包 + BOM + 坐标文件** 三件，本报告覆盖后两件与网表；Gerber 由 `fabricate` 导出。');
   md.push('');
   md.push('## 网表一致性');
   md.push('');
@@ -718,6 +729,11 @@ function runManufacture() {
   md.push('### PCB BOM');
   md.push('```');
   md.push(String(report.bom.pcb || '（空）').trim());
+  md.push('```');
+  md.push('');
+  md.push('### 坐标文件（PickAndPlace，单位 mm）');
+  md.push('```');
+  md.push(String(report.pickAndPlace || '（空）').trim());
   md.push('```');
   md.push('');
   if (report.warnings.length) {
@@ -767,6 +783,131 @@ async function runCost() {
   return spec;
 }
 
+// ============================================================ order：打提交包 + 下单核对清单
+// A9 真实闭环的「程序侧」：官方下单需要人工上传并付款，这里只做三件能自动的事——
+//   1) 校验下单所需文件齐全（Gerber zip + BOM + 坐标文件 + 网表），缺一律报错
+//   2) 按 CS-13 生成下单参数逐项核对清单（板材/层数/阻焊/喷镀/字符工艺）+ 需人工确认项
+//   3) 打成一个 zip 并写 order.json / order.md，明确标注「下单本身需人工完成」
+// 绝不自动下单：涉及真实付款，且官方 CLI 无 order 命令（见 docs/踩坑记录.md P-17）。
+function runOrder() {
+  const spec = loadSpec();
+  const name = projectName();
+  const b = spec.board || {};
+  const ord = spec.order || {};
+
+  // ---- 1) 必需文件
+  const required = [
+    { key: 'gerber', file: path.join(artifactsDir, `${name}_Gerber.zip`), label: 'Gerber 压缩包（含彩色丝印制造文件）' },
+    { key: 'bomPcb', file: path.join(artifactsDir, `${name}_BOM_pcb.csv`), label: 'PCB BOM' },
+    { key: 'pickAndPlace', file: path.join(artifactsDir, `${name}_PickAndPlace.csv`), label: '坐标文件（PickAndPlace）' },
+    { key: 'netlistPcb', file: path.join(artifactsDir, `${name}_Netlist_pcb.enet`), label: 'PCB 网表' }
+  ];
+  const files = required.map((r) => ({
+    ...r,
+    exists: exists(r.file),
+    size: exists(r.file) ? fs.statSync(r.file).size : 0
+  }));
+  const missing = files.filter((f) => !f.exists).map((f) => f.label);
+  if (missing.length) {
+    fail(`下单所需文件不齐，缺：${missing.join('、')}。先运行 fabricate 与 manufacture。`);
+  }
+
+  // ---- 2) CS-13 下单参数核对清单
+  const checks = [
+    { item: '板材', want: 'FR-4', got: b.material, ok: b.material === 'FR-4' },
+    { item: '层数', want: '2 或 4', got: b.layers, ok: [2, 4].includes(b.layers) },
+    { item: '阻焊颜色', want: '白色', got: b.solderMask, ok: ['white', '白色'].includes(String(b.solderMask).toLowerCase()) },
+    { item: '焊盘喷镀', want: '沉金', got: b.surfaceFinish, ok: ['沉金', 'ENIG'].includes(b.surfaceFinish) },
+    { item: '字符工艺', want: '嘉立创EDA彩色丝印', got: b.silkscreenProcess, ok: b.silkscreenProcess === '嘉立创EDA彩色丝印' }
+  ];
+  const badChecks = checks.filter((c) => !c.ok);
+
+  // ---- 3) 需人工确认项（程序无法判定，必须在编辑器/下单页确认）
+  const manual = [
+    { rule: 'CS-01', text: '在 EDA 编辑器内确认「使用嘉立创彩色丝印工艺」开关已开启（无 API 可查）' },
+    { rule: 'CS-05', text: '下单页生成生产稿后，确认 CAM 调整未超过 0.2mm（只能在生产稿阶段确认）' },
+    { rule: 'CS-09', text: '若使用工艺边，按嘉立创工艺边执行标准核对（program 无法判定）' },
+    { rule: '—', text: '确认 Gerber 压缩包内的彩色丝印文件（FCTS/FCBS/FCBM/FCBO）在下单页被识别为彩色丝印' },
+    { rule: '—', text: '付款前确认贴片器件有货（官方下单指引要求）' }
+  ];
+
+  // ---- 4) 打提交包（用系统 tar 的 zip? 不可靠；这里用 PowerShell Compress-Archive）
+  const bundleName = `${name}_order_bundle.zip`;
+  const bundlePath = path.join(artifactsDir, bundleName);
+  if (exists(bundlePath)) fs.rmSync(bundlePath);
+  const ps = 'Compress-Archive -Path ' + files.map((f) => `'${f.file.replace(/'/g, "''")}'`).join(',')
+    + ` -DestinationPath '${bundlePath.replace(/'/g, "''")}' -Force`;
+  const r = spawnSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', ps], { encoding: 'utf8', windowsHide: true });
+  if (r.status !== 0 || !exists(bundlePath)) {
+    fail(`打提交包失败：${String(r.stderr || r.stdout || '').slice(0, 400)}`);
+  }
+
+  const report = {
+    generatedAt: new Date().toISOString(),
+    case: name,
+    bundle: { file: bundlePath, bytes: fs.statSync(bundlePath).size },
+    files: files.map((f) => ({ key: f.key, label: f.label, file: f.file, bytes: f.size })),
+    board: b,
+    quantity: ord.quantity === undefined ? null : ord.quantity,
+    useFreeSampleCoupon: ord.useFreeSampleCoupon === undefined ? null : !!ord.useFreeSampleCoupon,
+    orderParams: checks,
+    orderParamsOk: badChecks.length === 0,
+    manualConfirm: manual,
+    note: '本命令只准备提交物与核对清单，**不会下单**。真实下单需在立创下单页人工上传并付款。'
+  };
+  writeJson(path.join(artifactsDir, 'order.json'), report);
+
+  const md = [];
+  md.push('# 下单提交包与核对清单（A9）');
+  md.push('');
+  md.push(`- 生成时间：${report.generatedAt}`);
+  md.push(`- 提交包：\`${bundleName}\`（${report.bundle.bytes} 字节）`);
+  md.push(`- 数量：${report.quantity === null ? '未指定' : report.quantity} 片｜使用免费打样券：${report.useFreeSampleCoupon === null ? '未指定' : report.useFreeSampleCoupon ? '是' : '否'}`);
+  md.push('');
+  md.push('> ⚠️ 本命令**不会下单**。真实下单需在立创下单页人工上传 Gerber / BOM / 坐标文件并付款。');
+  md.push('');
+  md.push('## 提交物（官方下单要求：Gerber 压缩包 + BOM + 坐标文件）');
+  md.push('');
+  md.push('| 文件 | 大小 |');
+  md.push('|---|---|');
+  files.forEach((f) => md.push(`| ${f.label}（\`${path.basename(f.file)}\`） | ${f.size} 字节 |`));
+  md.push('');
+  md.push('## 下单参数核对（CS-13，必须全部匹配彩色丝印工艺）');
+  md.push('');
+  md.push('| 项 | 官方要求 | 当前规格 | 结论 |');
+  md.push('|---|---|---|---|');
+  checks.forEach((c) => md.push(`| ${c.item} | ${c.want} | ${c.got} | ${c.ok ? '✅ 匹配' : '❌ 不匹配'} |`));
+  md.push('');
+  md.push('## 需人工确认（程序无法判定，下单前逐项确认）');
+  md.push('');
+  manual.forEach((m) => md.push(`- [ ] **${m.rule}**：${m.text}`));
+  md.push('');
+  md.push('## 口径说明');
+  md.push('');
+  md.push('- 官方下单指引要求上传 Gerber 压缩包、BOM 和坐标文件，付款前确认贴片器件有货。');
+  md.push('- 官方 CLI 无 order 命令；`eda.pcb_ManufactureData.getPcbOrderUrl()` 需云端工程，本地 `.eprj3` + OFFLINE 下会永久挂起（实测，见踩坑记录 P-17）。');
+  fs.writeFileSync(path.join(artifactsDir, 'order.md'), md.join('\n') + '\n', 'utf8');
+
+  console.log(JSON.stringify({
+    stage: 'order',
+    ok: report.orderParamsOk,
+    bundle: bundlePath,
+    bytes: report.bundle.bytes,
+    files: files.length,
+    orderParamsOk: report.orderParamsOk,
+    badParams: badChecks.map((c) => c.item),
+    manualConfirm: manual.length,
+    report: path.join(artifactsDir, 'order.md'),
+    note: '不会自动下单；请在立创下单页人工上传并付款'
+  }, null, 2));
+
+  if (!report.orderParamsOk) {
+    console.error(`  下单参数与彩色丝印工艺不匹配：${badChecks.map((c) => `${c.item}=${c.got}`).join('、')}`);
+    process.exit(1);
+  }
+  return spec;
+}
+
 // ============================================================ 主流程
 (async () => {
   if (cmd === 'spec') {
@@ -785,6 +926,8 @@ async function runCost() {
     runManufacture();
   } else if (cmd === 'cost') {
     await runCost();
+  } else if (cmd === 'order') {
+    runOrder();
   } else if (cmd === 'all') {
     const reuse = !!args['reuse-spec'];
     if (reuse) {
@@ -801,6 +944,8 @@ async function runCost() {
     runVerify();
     runManufacture();
     await runCost();
+    // order 只打提交包与核对清单，不会下单；需要时加 --order
+    if (args.order === true) runOrder();
     console.log('全部阶段完成。');
   } else {
     fail(`未知命令：${cmd}`, 2);
