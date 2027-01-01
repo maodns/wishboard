@@ -70,7 +70,7 @@ node bin/wish.js all --case cases/c1-minimal --reuse-spec
 | 工艺规则自检（39 条，30 blocker / 9 warning，每条带官方出处） | ✅ | C3 埋雷被拦下 2 条 blocker；C1/C2 verify 各 10 条通过 |
 | 可采购性（立创商城公开商品页） | ✅ | C4：C25804 可采购（库存 8,697,200，阶梯价 0.0014 USD），C9999999 查无此编号 |
 | 成本报告 | ⚠️ 部分 | 器件 USD 阶梯价 + SMT 官方示例模型；PCB 报价缺数据源 → 留空不估算 |
-| 多模型实测 | ✅ 4 家通过 | 智谱 GLM、NVIDIA、Particle AI、Prime Intellect 各 2/2 样例；DeepSeek / 通义千问 / MiniMax 因 402 余额不足未通过 |
+| 多模型实测 | ✅ 4 家通过 | 智谱 GLM、NVIDIA、Particle AI、Prime Intellect 各 2/2 样例，**全部使用免费档（`:free`）**；DeepSeek / 通义千问 / MiniMax 因 402 余额不足未通过。官方 FAQ 07：不限模型厂商、不要求接入所有厂商，**成本更低的模型仍能取得良好效果是加分项** |
 
 ## 与现有工具的差异
 
